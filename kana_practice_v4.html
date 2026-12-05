@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>きいて なぞろう！もじれんしゅう＆テスト</title>
+<style>
+  :root {
+    --primary: #ff7b54;
+    --primary-dark: #e66039;
+    --secondary: #4a90e2;
+    --secondary-dark: #357abd;
+    --success: #2ecc71;
+    --success-dark: #27ae60;
+    --warning: #f1c40f;
+    --bg: #fff9f2;
+    --card: #ffffff;
+    --text: #333333;
+    --muted: #777777;
+    --border: #e6dfd5;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Yu Gothic", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  header {
+    background: linear-gradient(135deg, #ff9a76, #ff7b54);
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .header-nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    background: rgba(255,255,255,0.25);
+    border: 2px solid rgba(255,255,255,0.8);
+    color: white;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: white;
+    color: var(--primary-dark);
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .screen {
+    display: none;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  /* 進捗バナー */
+  .progress-banner {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 2px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .progress-info {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .progress-label {
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-bar-bg {
+    width: 100%;
+    height: 14px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2ecc71, #27ae60);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .btn-table-jump {
+    background: var(--success);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--success-dark);
+    transition: transform 0.1s;
+  }
+
+  .btn-table-jump:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--success-dark);
+  }
+
+  /* セクション見出し */
+  .section-title {
+    font-size: 1.15rem;
+    margin: 22px 0 12px;
+    padding-left: 10px;
+    border-left: 5px solid var(--primary);
+    color: #444;
+  }
+
+  .section-title.katakana {
+    border-left-color: var(--secondary);
+  }
+
+  .section-title.test {
+    border-left-color: #9b59b6;
+  }
+
+  /* メニューカード */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+  }
+
+  .menu-card {
+    background: white;
+    border-radius: 16px;
+    padding: 14px;
+    border: 2px solid var(--border);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .menu-card-title {
+    font-size: 1.05rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .menu-card-count {
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: #f5f5f5;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  .menu-card-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .btn-start {
+    flex: 2;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--primary-dark);
+  }
+
+  .btn-start.katakana {
+    background: var(--secondary);
+    box-shadow: 0 2px 0 var(--secondary-dark);
+  }
+
+  .btn-mini-table {
+    flex: 1;
+    background: #f0f4f8;
+    color: #333;
+    border: 1px solid #d0d7de;
+    border-radius: 10px;
+    padding: 9px 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* テスト設定カード */
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .test-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    border: 2px solid #e1d5f0;
+    box-shadow: 0 4px 10px rgba(155, 89, 182, 0.06);
+  }
+
+  .test-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+    color: #6c3483;
+  }
+
+  .test-card p {
+    margin: 0 0 12px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .test-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .test-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+  }
+
+  .test-row select {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: #fafafa;
+    flex: 1;
+    max-width: 190px;
+  }
+
+  .btn-test-start {
+    width: 100%;
+    background: #9b59b6;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 11px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #7d3c98;
+  }
+
+  .btn-test-start:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #7d3c98;
+  }
+
+  /* 練習・テスト画面 */
+  .practice-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+  }
+
+  .practice-title {
+    font-weight: bold;
+    font-size: 1rem;
+  }
+
+  .practice-controls-top {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .toggle-btn {
+    background: #f3f3f3;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .toggle-btn.on {
+    background: #fff3cd;
+    border-color: #f1c40f;
+    color: #856404;
+  }
+
+  .canvas-area-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: white;
+    border-radius: 20px;
+    padding: 16px;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  .audio-and-hint {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    width: 100%;
+  }
+
+  .btn-audio {
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #2980b9;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-audio:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #2980b9;
+  }
+
+  .btn-reveal {
+    background: #f39c12;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #d68910;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-reveal:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #d68910;
+  }
+
+  .canvas-box {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border: 4px solid #ff9a76;
+    border-radius: 18px;
+    background: #fff;
+    touch-action: none;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .canvas-box.wide {
+    width: 340px;
+  }
+
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #guideCanvas {
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  #drawCanvas {
+    z-index: 2;
+    cursor: crosshair;
+  }
+
+  .check-row {
+    margin-bottom: 14px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .btn-check {
+    background: #f0f0f0;
+    color: #555;
+    border: 2px solid #ccc;
+    border-radius: 30px;
+    padding: 10px 26px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-check.checked {
+    background: var(--success);
+    color: white;
+    border-color: var(--success-dark);
+    box-shadow: 0 3px 0 var(--success-dark);
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 440px;
+    gap: 10px;
+  }
+
+  .btn-nav {
+    flex: 1;
+    padding: 11px 10px;
+    border-radius: 12px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-clear {
+    background: #e0e0e0;
+    color: #333;
+  }
+
+  .btn-prev {
+    background: #95a5a6;
+    color: white;
+  }
+
+  .btn-next {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 3px 0 var(--primary-dark);
+  }
+
+  .btn-nav:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* ショートカットキー案内バッジ */
+  .kbd-badge {
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 0.72rem;
+    font-family: monospace;
+    font-weight: bold;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+
+  .btn-check:not(.checked) .kbd-badge,
+  .btn-clear .kbd-badge {
+    background: rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.2);
+    color: #444;
+  }
+
+  .shortcut-guide {
+    margin-top: 14px;
+    padding: 8px 14px;
+    background: #f8f5f0;
+    border: 1px dashed #d6ccc2;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: #666;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 14px;
+    width: 100%;
+  }
+
+  .shortcut-guide span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .shortcut-guide kbd {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: monospace;
+    font-size: 0.78rem;
+    font-weight: bold;
+    color: #333;
+  }
+
+  /* テスト結果画面 */
+  .result-box {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    border: 2px solid var(--border);
+    text-align: center;
+  }
+
+  .result-box h3 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    color: #6c3483;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+    gap: 10px;
+    margin: 16px 0 20px;
+  }
+
+  .result-item {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 6px;
+    cursor: pointer;
+    background: #fafafa;
+    transition: all 0.15s;
+  }
+
+  .result-item.checked {
+    background: #eafaf1;
+    border-color: var(--success);
+  }
+
+  .result-char {
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+
+  .result-status {
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* チェック表画面 */
+  .table-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+
+  .script-tab {
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 2px solid var(--primary);
+    background: white;
+    color: var(--primary);
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .script-tab.active {
+    background: var(--primary);
+    color: white;
+  }
+
+  .script-tab.katakana {
+    border-color: var(--secondary);
+    color: var(--secondary);
+  }
+
+  .script-tab.katakana.active {
+    background: var(--secondary);
+    color: white;
+  }
+
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .cat-tab {
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .cat-tab.active {
+    background: #333;
+    color: white;
+    border-color: #333;
+  }
+
+  .kana-table-wrapper {
+    background: white;
+    border-radius: 16px;
+    padding: 14px;
+    border: 2px solid var(--border);
+    overflow-x: auto;
+  }
+
+  table.kana-grid-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 340px;
+  }
+
+  table.kana-grid-table th,
+  table.kana-grid-table td {
+    border: 1px solid #e6dfd5;
+    text-align: center;
+    padding: 6px 4px;
+  }
+
+  table.kana-grid-table th {
+    background: #fff4e6;
+    font-size: 0.85rem;
+    color: #666;
+  }
+
+  .cell-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
+    border-radius: 10px;
+    background: #fafafa;
+    transition: background 0.15s;
+  }
+
+  .cell-card.checked {
+    background: #d4efdf;
+    border: 1px solid #2ecc71;
+  }
+
+  .cell-char {
+    font-size: 1.35rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  .cell-char:hover {
+    background: rgba(0,0,0,0.06);
+  }
+
+  .cell-btns {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .cell-check-btn {
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .cell-card.checked .cell-check-btn {
+    background: var(--success);
+    color: white;
+    border-color: var(--success-dark);
+  }
+
+  .cell-trace-btn {
+    border: 1px solid #d0d7de;
+    background: #f0f4f8;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 0.72rem;
+    cursor: pointer;
+    color: #333;
+  }
+
+  @media (max-width: 520px) {
+    .kbd-badge, .shortcut-guide {
+      display: none;
+    }
+    .canvas-box {
+      width: 270px;
+      height: 270px;
+    }
+    .canvas-box.wide {
+      width: 300px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>✏ きいて なぞろう！もじれんしゅう</h1>
+  <div class="header-nav">
+    <button class="nav-btn active" id="navMenuBtn" onclick="showScreen('menu')">🏠 メニュー</button>
+    <button class="nav-btn" id="navTableBtn" onclick="openTableScreen()">📋 チェックひょう</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- メインメニュー画面 -->
+  <div id="screenMenu" class="screen active">
+    <div class="progress-banner">
+      <div class="progress-info">
+        <div class="progress-label">
+          <span>全体の達成チェック</span>
+          <span id="totalProgressText">0 / 208 もじ (0%)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="totalProgressBar"></div>
+        </div>
+      </div>
+      <button class="btn-table-jump" onclick="openTableScreen()">📋 チェックひょうへ とぶ</button>
+    </div>
+
+    <h2 class="section-title">ひらがな なぞり書き れんしゅう</h2>
+    <div class="menu-grid" id="hiraganaMenuGrid"></div>
+
+    <h2 class="section-title katakana">カタカナ なぞり書き れんしゅう</h2>
+    <div class="menu-grid" id="katakanaMenuGrid"></div>
+
+    <h2 class="section-title test">テスト ランダム もじテスト（きいて かこう！）</h2>
+    <div class="test-grid">
+      <div class="test-card">
+        <h3>🌸 ひらがな テスト</h3>
+        <p>おとを きいて、おてほん なしで かいてみよう！できたら チェック！</p>
+        <div class="test-options">
+          <div class="test-row">
+            <span>はんい：</span>
+            <select id="hiraTestCat">
+              <option value="all">ぜんぶ（104もじ）</option>
+              <option value="seion">清音（46もじ）</option>
+              <option value="dakuon">濁音（20もじ）</option>
+              <option value="handakuon">半濁音（5もじ）</option>
+              <option value="youon">拗音（33おん）</option>
+              <option value="unchecked">まだ チェックしていないもじ</option>
+            </select>
+          </div>
+          <div class="test-row">
+            <span>もんだいすう：</span>
+            <select id="hiraTestCount">
+              <option value="5">ランダム 5もん</option>
+              <option value="10" selected>ランダム 10もん</option>
+              <option value="20">ランダム 20もん</option>
+              <option value="all">えらんだ はんい ぜんぶ</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-test-start" onclick="startTest('hiragana')">🎲 ひらがなテスト スタート！</button>
+      </div>
+
+      <div class="test-card">
+        <h3>🚀 カタカナ テスト</h3>
+        <p>おとを きいて、おてほん なしで かいてみよう！できたら チェック！</p>
+        <div class="test-options">
+          <div class="test-row">
+            <span>はんい：</span>
+            <select id="kataTestCat">
+              <option value="all">ぜんぶ（104もじ）</option>
+              <option value="seion">清音（46もじ）</option>
+              <option value="dakuon">濁音（20もじ）</option>
+              <option value="handakuon">半濁音（5もじ）</option>
+              <option value="youon">拗音（33おん）</option>
+              <option value="unchecked">まだ チェックしていないもじ</option>
+            </select>
+          </div>
+          <div class="test-row">
+            <span>もんだいすう：</span>
+            <select id="kataTestCount">
+              <option value="5">ランダム 5もん</option>
+              <option value="10" selected>ランダム 10もん</option>
+              <option value="20">ランダム 20もん</option>
+              <option value="all">えらんだ はんい ぜんぶ</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-test-start" onclick="startTest('katakana')">🎲 カタカナテスト スタート！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 練習・テスト画面 -->
+  <div id="screenPractice" class="screen">
+    <div class="practice-header">
+      <div class="practice-title" id="practiceTitle">ひらがな・清音 1 / 46</div>
+      <div class="practice-controls-top">
+        <button class="toggle-btn" id="btnShuffleToggle" onclick="toggleShuffle()">じゅんばん</button>
+        <button class="toggle-btn on" id="btnGuideToggle" onclick="toggleGuide()">うすいもじ：あり</button>
+      </div>
+    </div>
+
+    <div class="canvas-area-wrapper">
+      <div class="audio-and-hint">
+        <button class="btn-audio" onclick="speakCurrent()">🔊 もういちど きく <span class="kbd-badge">Space</span></button>
+        <button class="btn-reveal" id="btnRevealAnswer" onclick="toggleRevealAnswer()" style="display:none;">👀 こたえ（おてほん）を みる <span class="kbd-badge">A</span></button>
+      </div>
+
+      <div class="canvas-box" id="canvasBox">
+        <canvas id="guideCanvas" width="300" height="300"></canvas>
+        <canvas id="drawCanvas" width="300" height="300"></canvas>
+      </div>
+
+      <div class="check-row">
+        <button class="btn-check" id="btnCheckCurrent" onclick="toggleCurrentCheck()">
+          <span id="checkIcon">⬜</span> できた！チェック <span class="kbd-badge">C</span>
+        </button>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn-nav btn-clear" onclick="clearCanvas()">🧹 けす <span class="kbd-badge">D</span></button>
+        <button class="btn-nav btn-prev" id="btnPrev" onclick="prevChar()"><span class="kbd-badge">←</span> まえ</button>
+        <button class="btn-nav btn-next" id="btnNext" onclick="nextChar()">つぎの もじ <span class="kbd-badge">→</span></button>
+      </div>
+
+      <div class="shortcut-guide" aria-label="キーボードショートカット一覧">
+        <span><kbd>Space</kbd> おんせい</span>
+        <span><kbd>A</kbd> こたえ表示</span>
+        <span><kbd>C</kbd> チェック</span>
+        <span><kbd>D</kbd> けす</span>
+        <span><kbd>←</kbd> まえへ</span>
+        <span><kbd>→</kbd> つぎへ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- テスト結果画面 -->
+  <div id="screenResult" class="screen">
+    <div class="result-box">
+      <h3>🎉 テスト おつかれさま！</h3>
+      <p id="resultSummaryText">できた もじを タップすると チェックを いれたり けしたり できます。</p>
+      <div class="result-grid" id="resultGrid"></div>
+      <div class="result-actions">
+        <button class="btn-test-start" style="width:auto; padding:10px 20px;" onclick="retryLastTest()">🔄 もういちど テスト</button>
+        <button class="btn-table-jump" onclick="openTableScreen()">📋 チェックひょうを みる</button>
+        <button class="btn-nav btn-clear" style="flex:none; padding:10px 20px;" onclick="showScreen('menu')">🏠 メニューへ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- チェック表画面 -->
+  <div id="screenTable" class="screen">
+    <div class="table-controls">
+      <button class="script-tab active" id="tabHira" onclick="setTableScript('hiragana')">ひらがな表</button>
+      <button class="script-tab katakana" id="tabKata" onclick="setTableScript('katakana')">カタカナ表</button>
+      <span style="margin-left:auto; font-weight:bold; font-size:0.95rem;" id="tableScriptProgress">0 / 104</span>
+    </div>
+
+    <div class="cat-tabs">
+      <button class="cat-tab active" id="catTab_seion" onclick="setTableCat('seion')">清音 (46)</button>
+      <button class="cat-tab" id="catTab_dakuon" onclick="setTableCat('dakuon')">濁音 (20)</button>
+      <button class="cat-tab" id="catTab_handakuon" onclick="setTableCat('handakuon')">半濁音 (5)</button>
+      <button class="cat-tab" id="catTab_youon" onclick="setTableCat('youon')">拗音 (33)</button>
+    </div>
+
+    <div class="kana-table-wrapper">
+      <p style="margin:0 0 10px; font-size:0.85rem; color:#666;">※ もじをタップすると おとが なります。「✓」でチェック、「なぞる」で れんしゅう画面へ とびます。</p>
+      <div id="kanaTableContainer"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// データ定義（清音46・濁音20・半濁音5・拗音33 = 各104文字）
+const KANA_DATA = {
+  hiragana: {
+    seion: {
+      name: "清音",
+      cols: ["あ段", "い段", "う段", "え段", "お段"],
+      rows: [
+        { row: "あ行", chars: ["あ", "い", "う", "え", "お"] },
+        { row: "か行", chars: ["か", "き", "く", "け", "こ"] },
+        { row: "さ行", chars: ["さ", "し", "す", "せ", "そ"] },
+        { row: "た行", chars: ["た", "ち", "つ", "て", "と"] },
+        { row: "な行", chars: ["な", "に", "ぬ", "ね", "の"] },
+        { row: "は行", chars: ["は", "ひ", "ふ", "へ", "ほ"] },
+        { row: "ま行", chars: ["ま", "み", "む", "め", "も"] },
+        { row: "や行", chars: ["や", "", "ゆ", "", "よ"] },
+        { row: "ら行", chars: ["ら", "り", "る", "れ", "ろ"] },
+        { row: "わ行", chars: ["わ", "", "", "", "を"] },
+        { row: "ん",   chars: ["ん", "", "", "", ""] }
+      ]
+    },
+    dakuon: {
+      name: "濁音",
+      cols: ["あ段", "い段", "う段", "え段", "お段"],
+      rows: [
+        { row: "が行", chars: ["が", "ぎ", "ぐ", "げ", "ご"] },
+        { row: "ざ行", chars: ["ざ", "じ", "ず", "ぜ", "ぞ"] },
+        { row: "だ行", chars: ["だ", "ぢ", "づ", "で", "ど"] },
+        { row: "ば行", chars: ["ば", "び", "ぶ", "べ", "ぼ"] }
+      ]
+    },
+    handakuon: {
+      name: "半濁音",
+      cols: ["あ段", "い段", "う段", "え段", "お段"],
+      rows: [
+        { row: "ぱ行", chars: ["ぱ", "ぴ", "ぷ", "ぺ", "ぽ"] }
+      ]
+    },
+    youon: {
+      name: "拗音",
+      cols: ["ゃ（あ段）", "ゅ（う段）", "ょ（お段）"],
+      rows: [
+        { row: "きゃ行", chars: ["きゃ", "きゅ", "きょ"] },
+        { row: "しゃ行", chars: ["しゃ", "しゅ", "しょ"] },
+        { row: "ちゃ行", chars: ["ちゃ", "ちゅ", "ちょ"] },
+        { row: "にゃ行", chars: ["にゃ", "にゅ", "にょ"] },
+        { row: "ひゃ行", chars: ["ひゃ", "ひゅ", "ひょ"] },
+        { row: "みゃ行", chars: ["みゃ", "みゅ", "みょ"] },
+        { row: "りゃ行", chars: ["りゃ", "りゅ", "りょ"] },
+        { row: "ぎゃ行", chars: ["ぎゃ", "ぎゅ", "ぎょ"] },
+        { row: "じゃ行", chars: ["じゃ", "じゅ", "じょ"] },
+        { row: "ぢゃ行", chars: ["ぢゃ", "ぢゅ", "ぢょ"] },
+        { row: "びゃ行", chars: ["びゃ", "びゅ", "びょ"] },
+        { row: "ぴゃ行", chars: ["ぴゃ", "ぴゅ", "ぴょ"] }
+      ]
+    }
+  },
+  katakana: {
+    seion: {
+      name: "清音",
+      cols: ["ア段", "イ段", "ウ段", "エ段", "オ段"],
+      rows: [
+        { row: "ア行", chars: ["ア", "イ", "ウ", "エ", "オ"] },
+        { row: "カ行", chars: ["カ", "キ", "ク", "ケ", "コ"] },
+        { row: "サ行", chars: ["サ", "シ", "ス", "セ", "ソ"] },
+        { row: "タ行", chars: ["タ", "チ", "ツ", "テ", "ト"] },
+        { row: "ナ行", chars: ["ナ", "ニ", "ヌ", "ネ", "ノ"] },
+        { row: "ハ行", chars: ["ハ", "ヒ", "フ", "ヘ", "ホ"] },
+        { row: "マ行", chars: ["マ", "ミ", "ム", "メ", "モ"] },
+        { row: "ヤ行", chars: ["ヤ", "", "ユ", "", "ヨ"] },
+        { row: "ラ行", chars: ["ラ", "リ", "ル", "レ", "ロ"] },
+        { row: "ワ行", chars: ["ワ", "", "", "", "ヲ"] },
+        { row: "ン",   chars: ["ン", "", "", "", ""] }
+      ]
+    },
+    dakuon: {
+      name: "濁音",
+      cols: ["ア段", "イ段", "ウ段", "エ段", "オ段"],
+      rows: [
+        { row: "ガ行", chars: ["ガ", "ギ", "グ", "ゲ", "ゴ"] },
+        { row: "ザ行", chars: ["ザ", "ジ", "ズ", "ゼ", "ゾ"] },
+        { row: "ダ行", chars: ["ダ", "ヂ", "ヅ", "デ", "ド"] },
+        { row: "バ行", chars: ["バ", "ビ", "ブ", "ベ", "ボ"] }
+      ]
+    },
+    handakuon: {
+      name: "半濁音",
+      cols: ["ア段", "イ段", "ウ段", "エ段", "オ段"],
+      rows: [
+        { row: "パ行", chars: ["パ", "ピ", "プ", "ペ", "ポ"] }
+      ]
+    },
+    youon: {
+      name: "拗音",
+      cols: ["ャ（ア段）", "ュ（ウ段）", "ョ（オ段）"],
+      rows: [
+        { row: "キャ行", chars: ["キャ", "キュ", "キョ"] },
+        { row: "シャ行", chars: ["シャ", "シュ", "ショ"] },
+        { row: "チャ行", chars: ["チャ", "チュ", "チョ"] },
+        { row: "ニャ行", chars: ["ニャ", "ニュ", "ニョ"] },
+        { row: "ヒャ行", chars: ["ヒャ", "ヒュ", "ヒョ"] },
+        { row: "ミャ行", chars: ["ミャ", "ミュ", "ミョ"] },
+        { row: "リャ行", chars: ["リャ", "リュ", "リョ"] },
+        { row: "ギャ行", chars: ["ギャ", "ギュ", "ギョ"] },
+        { row: "ジャ行", chars: ["ジャ", "ジュ", "ジョ"] },
+        { row: "ヂャ行", chars: ["ヂャ", "ヂュ", "ヂョ"] },
+        { row: "ビャ行", chars: ["ビャ", "ビュ", "ビョ"] },
+        { row: "ピャ行", chars: ["ピャ", "ピュ", "ピョ"] }
+      ]
+    }
+  }
+};
+
+// 読み上げ用の補正マップ
+const PRONOUNCE_MAP = {
+  "を": "お", "ヲ": "オ",
+  "ぢ": "じ", "ヂ": "ジ",
+  "づ": "ず", "ヅ": "ズ",
+  "ぢゃ": "じゃ", "ヂャ": "ジャ",
+  "ぢゅ": "じゅ", "ヂュ": "ジュ",
+  "ぢょ": "じょ", "ヂョ": "ジョ",
+  "は": "は", "へ": "へ"
+};
+
+// チェック状態の保存・読み込み
+const STORAGE_KEY = "kana_practice_checked_v1";
+let checkedSet = new Set();
+
+function loadChecked() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      checkedSet = new Set(JSON.parse(raw));
+    }
+  } catch (e) {
+    checkedSet = new Set();
+  }
+}
+
+function saveChecked() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedSet]));
+  } catch (e) {}
+  updateAllProgressUI();
+}
+
+function isChecked(char) {
+  return checkedSet.has(char);
+}
+
+function toggleCharCheck(char) {
+  if (checkedSet.has(char)) {
+    checkedSet.delete(char);
+  } else {
+    checkedSet.add(char);
+  }
+  saveChecked();
+}
+
+function getCategoryChars(script, cat) {
+  const list = [];
+  KANA_DATA[script][cat].rows.forEach(r => {
+    r.chars.forEach(c => {
+      if (c) list.push(c);
+    });
+  });
+  return list;
+}
+
+function getAllScriptChars(script) {
+  return [
+    ...getCategoryChars(script, "seion"),
+    ...getCategoryChars(script, "dakuon"),
+    ...getCategoryChars(script, "handakuon"),
+    ...getCategoryChars(script, "youon")
+  ];
+}
+
+// 画面遷移
+function showScreen(name) {
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  document.getElementById("navMenuBtn").classList.remove("active");
+  document.getElementById("navTableBtn").classList.remove("active");
+
+  if (name === "menu") {
+    document.getElementById("screenMenu").classList.add("active");
+    document.getElementById("navMenuBtn").classList.add("active");
+    renderMenu();
+    updateAllProgressUI();
+  } else if (name === "practice") {
+    document.getElementById("screenPractice").classList.add("active");
+  } else if (name === "result") {
+    document.getElementById("screenResult").classList.add("active");
+  } else if (name === "table") {
+    document.getElementById("screenTable").classList.add("active");
+    document.getElementById("navTableBtn").classList.add("active");
+    renderTable();
+  }
+}
+
+// メニュー描画
+function renderMenu() {
+  const cats = ["seion", "dakuon", "handakuon", "youon"];
+  ["hiragana", "katakana"].forEach(script => {
+    const grid = document.getElementById(script === "hiragana" ? "hiraganaMenuGrid" : "katakanaMenuGrid");
+    grid.innerHTML = "";
+    cats.forEach(cat => {
+      const chars = getCategoryChars(script, cat);
+      const done = chars.filter(c => isChecked(c)).length;
+      const catName = KANA_DATA[script][cat].name;
+      const card = document.createElement("div");
+      card.className = "menu-card";
+      card.innerHTML = `
+        <div class="menu-card-title">
+          <span>${catName}</span>
+          <span class="menu-card-count">${done} / ${chars.length}</span>
+        </div>
+        <div class="menu-card-actions">
+          <button class="btn-start ${script === 'katakana' ? 'katakana' : ''}" onclick="startPractice('${script}', '${cat}', 0)">✏ れんしゅう</button>
+          <button class="btn-mini-table" onclick="openTableScreen('${script}', '${cat}')">表をみる</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  });
+}
+
+function updateAllProgressUI() {
+  const allHira = getAllScriptChars("hiragana");
+  const allKata = getAllScriptChars("katakana");
+  const allChars = [...allHira, ...allKata];
+  const doneTotal = allChars.filter(c => isChecked(c)).length;
+  const pct = Math.round((doneTotal / allChars.length) * 100);
+
+  const textEl = document.getElementById("totalProgressText");
+  const barEl = document.getElementById("totalProgressBar");
+  if (textEl) textEl.textContent = `${doneTotal} / ${allChars.length} もじ (${pct}%)`;
+  if (barEl) barEl.style.width = `${pct}%`;
+
+  const tableProg = document.getElementById("tableScriptProgress");
+  if (tableProg) {
+    const scChars = getAllScriptChars(tableScript);
+    const scDone = scChars.filter(c => isChecked(c)).length;
+    tableProg.textContent = `${scDone} / ${scChars.length} もじ`;
+  }
+}
+
+// 練習・テスト状態
+let practiceMode = "practice"; // "practice" or "test"
+let currentScript = "hiragana";
+let currentCat = "seion";
+let baseList = [];
+let activeList = [];
+let currentIndex = 0;
+let isShuffled = false;
+let showGuide = true;
+let isAnswerRevealed = false;
+let lastTestConfig = null;
+
+function startPractice(script, cat, startIdx = 0) {
+  practiceMode = "practice";
+  currentScript = script;
+  currentCat = cat;
+  baseList = getCategoryChars(script, cat);
+  isShuffled = false;
+  activeList = [...baseList];
+  currentIndex = startIdx;
+  showGuide = true;
+  isAnswerRevealed = true;
+
+  document.getElementById("btnShuffleToggle").style.display = "inline-block";
+  document.getElementById("btnShuffleToggle").textContent = "じゅんばん";
+  document.getElementById("btnShuffleToggle").classList.remove("on");
+
+  document.getElementById("btnGuideToggle").style.display = "inline-block";
+  document.getElementById("btnGuideToggle").textContent = "うすいもじ：あり";
+  document.getElementById("btnGuideToggle").classList.add("on");
+
+  document.getElementById("btnRevealAnswer").style.display = "none";
+
+  showScreen("practice");
+  loadCurrentChar(true);
+}
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startTest(script) {
+  const cat = document.getElementById(script === "hiragana" ? "hiraTestCat" : "kataTestCat").value;
+  const countVal = document.getElementById(script === "hiragana" ? "hiraTestCount" : "kataTestCount").value;
+  lastTestConfig = { script, cat, countVal };
+  runTestWithConfig(lastTestConfig);
+}
+
+function retryLastTest() {
+  if (lastTestConfig) {
+    runTestWithConfig(lastTestConfig);
+  }
+}
+
+function runTestWithConfig({ script, cat, countVal }) {
+  let pool = [];
+  if (cat === "all") {
+    pool = getAllScriptChars(script);
+  } else if (cat === "unchecked") {
+    pool = getAllScriptChars(script).filter(c => !isChecked(c));
+    if (pool.length === 0) {
+      alert("すごい！すべての もじに チェックが はいっています！ぜんぶの はんいから テストします。");
+      pool = getAllScriptChars(script);
+    }
+  } else {
+    pool = getCategoryChars(script, cat);
+  }
+
+  let shuffled = shuffleArray(pool);
+  if (countVal !== "all") {
+    const n = parseInt(countVal, 10);
+    shuffled = shuffled.slice(0, n);
+  }
+
+  practiceMode = "test";
+  currentScript = script;
+  currentCat = cat;
+  activeList = shuffled;
+  currentIndex = 0;
+  showGuide = false;
+  isAnswerRevealed = false;
+
+  document.getElementById("btnShuffleToggle").style.display = "none";
+  document.getElementById("btnGuideToggle").style.display = "none";
+  document.getElementById("btnRevealAnswer").style.display = "inline-flex";
+  document.getElementById("btnRevealAnswer").innerHTML = '👀 こたえ（おてほん）を みる <span class="kbd-badge">A</span>';
+
+  showScreen("practice");
+  loadCurrentChar(true);
+}
+
+function toggleShuffle() {
+  if (practiceMode !== "practice") return;
+  isShuffled = !isShuffled;
+  const btn = document.getElementById("btnShuffleToggle");
+  if (isShuffled) {
+    activeList = shuffleArray(baseList);
+    btn.textContent = "ランダム";
+    btn.classList.add("on");
+  } else {
+    activeList = [...baseList];
+    btn.textContent = "じゅんばん";
+    btn.classList.remove("on");
+  }
+  currentIndex = 0;
+  loadCurrentChar(true);
+}
+
+function toggleGuide() {
+  showGuide = !showGuide;
+  const btn = document.getElementById("btnGuideToggle");
+  if (showGuide) {
+    btn.textContent = "うすいもじ：あり";
+    btn.classList.add("on");
+  } else {
+    btn.textContent = "うすいもじ：なし";
+    btn.classList.remove("on");
+  }
+  drawGuide();
+}
+
+function toggleRevealAnswer() {
+  if (practiceMode !== "test") return;
+  isAnswerRevealed = !isAnswerRevealed;
+  const btn = document.getElementById("btnRevealAnswer");
+  if (isAnswerRevealed) {
+    btn.innerHTML = '🙈 こたえを かくす <span class="kbd-badge">A</span>';
+  } else {
+    btn.innerHTML = '👀 こたえ（おてほん）を みる <span class="kbd-badge">A</span>';
+  }
+  drawGuide();
+}
+
+function loadCurrentChar(autoSpeak = true) {
+  const char = activeList[currentIndex];
+  const scriptLabel = currentScript === "hiragana" ? "ひらがな" : "カタカナ";
+  if (practiceMode === "practice") {
+    const catName = KANA_DATA[currentScript][currentCat].name;
+    document.getElementById("practiceTitle").textContent = `${scriptLabel}・${catName}  ${currentIndex + 1} / ${activeList.length}`;
+    document.getElementById("btnNext").innerHTML = 'つぎの もじ <span class="kbd-badge">→</span>';
+  } else {
+    isAnswerRevealed = false;
+    document.getElementById("btnRevealAnswer").innerHTML = '👀 こたえ（おてほん）を みる <span class="kbd-badge">A</span>';
+    document.getElementById("practiceTitle").textContent = `🎲 ${scriptLabel}テスト  だい ${currentIndex + 1} もん / ${activeList.length}`;
+    document.getElementById("btnNext").innerHTML = currentIndex === activeList.length - 1
+      ? 'けっかを みる <span class="kbd-badge">→</span>'
+      : 'つぎの もんだい <span class="kbd-badge">→</span>';
+  }
+
+  // 拗音（2文字）の場合はキャンバスを少し広くする
+  const box = document.getElementById("canvasBox");
+  const gCanvas = document.getElementById("guideCanvas");
+  const dCanvas = document.getElementById("drawCanvas");
+  if (char.length >= 2) {
+    box.classList.add("wide");
+    gCanvas.width = 340;
+    dCanvas.width = 340;
+  } else {
+    box.classList.remove("wide");
+    gCanvas.width = 300;
+    dCanvas.width = 300;
+  }
+
+  document.getElementById("btnPrev").disabled = (currentIndex === 0);
+  if (practiceMode === "practice") {
+    document.getElementById("btnNext").disabled = (currentIndex === activeList.length - 1);
+  } else {
+    document.getElementById("btnNext").disabled = false;
+  }
+
+  updateCheckButtonUI();
+  clearCanvas();
+  drawGuide();
+
+  if (autoSpeak) {
+    speakText(char);
+  }
+}
+
+function updateCheckButtonUI() {
+  const char = activeList[currentIndex];
+  const btn = document.getElementById("btnCheckCurrent");
+  const icon = document.getElementById("checkIcon");
+  if (isChecked(char)) {
+    btn.classList.add("checked");
+    icon.textContent = "✅";
+  } else {
+    btn.classList.remove("checked");
+    icon.textContent = "⬜";
+  }
+}
+
+function toggleCurrentCheck() {
+  const char = activeList[currentIndex];
+  toggleCharCheck(char);
+  updateCheckButtonUI();
+}
+
+function prevChar() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    loadCurrentChar(true);
+  }
+}
+
+function nextChar() {
+  if (currentIndex < activeList.length - 1) {
+    currentIndex++;
+    loadCurrentChar(true);
+  } else if (practiceMode === "test") {
+    showTestResult();
+  }
+}
+
+function showTestResult() {
+  showScreen("result");
+  renderResultGrid();
+}
+
+function renderResultGrid() {
+  const grid = document.getElementById("resultGrid");
+  grid.innerHTML = "";
+  let okCount = 0;
+  activeList.forEach(char => {
+    const done = isChecked(char);
+    if (done) okCount++;
+    const item = document.createElement("div");
+    item.className = "result-item" + (done ? " checked" : "");
+    item.innerHTML = `
+      <div class="result-char">${char}</div>
+      <div class="result-status">${done ? "✅ できた" : "⬜ まだ"}</div>
+    `;
+    item.onclick = () => {
+      toggleCharCheck(char);
+      renderResultGrid();
+    };
+    grid.appendChild(item);
+  });
+  document.getElementById("resultSummaryText").textContent =
+    `${activeList.length}もん中 ${okCount}もじ チェック済み！（もじをタップすると チェックを 切り替えられます）`;
+}
+
+// 音声読み上げ
+function speakText(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const readStr = PRONOUNCE_MAP[text] || text;
+  const uttr = new SpeechSynthesisUtterance(readStr);
+  uttr.lang = "ja-JP";
+  uttr.rate = 0.85;
+  window.speechSynthesis.speak(uttr);
+}
+
+function speakCurrent() {
+  speakText(activeList[currentIndex]);
+}
+
+// キャンバス描画（ガイド＋手書き）
+const guideCanvas = document.getElementById("guideCanvas");
+const gCtx = guideCanvas.getContext("2d");
+const drawCanvas = document.getElementById("drawCanvas");
+const dCtx = drawCanvas.getContext("2d");
+
+function drawGuide() {
+  const w = guideCanvas.width;
+  const h = guideCanvas.height;
+  gCtx.clearRect(0, 0, w, h);
+
+  // 十字の補助線
+  gCtx.save();
+  gCtx.strokeStyle = "#ffd8c9";
+  gCtx.lineWidth = 2;
+  gCtx.setLineDash([6, 6]);
+  gCtx.beginPath();
+  gCtx.moveTo(w / 2, 0);
+  gCtx.lineTo(w / 2, h);
+  gCtx.moveTo(0, h / 2);
+  gCtx.lineTo(w, h / 2);
+  gCtx.stroke();
+  gCtx.restore();
+
+  const shouldDrawChar = (practiceMode === "practice" && showGuide) || (practiceMode === "test" && isAnswerRevealed);
+  if (!shouldDrawChar) return;
+
+  const char = activeList[currentIndex];
+  gCtx.save();
+  gCtx.fillStyle = practiceMode === "test" ? "rgba(230, 126, 34, 0.35)" : "#e5e5e5";
+  const fontSize = char.length >= 2 ? 155 : 210;
+  gCtx.font = `bold ${fontSize}px "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif`;
+  gCtx.textAlign = "center";
+  gCtx.textBaseline = "middle";
+  gCtx.fillText(char, w / 2, h / 2 + 10);
+  gCtx.restore();
+}
+
+function clearCanvas() {
+  dCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+}
+
+let isDrawing = false;
+let lastX = 0;
+let lastY = 0;
+
+function getPos(e) {
+  const rect = drawCanvas.getBoundingClientRect();
+  const scaleX = drawCanvas.width / rect.width;
+  const scaleY = drawCanvas.height / rect.height;
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return {
+    x: (clientX - rect.left) * scaleX,
+    y: (clientY - rect.top) * scaleY
+  };
+}
+
+function startDraw(e) {
+  e.preventDefault();
+  isDrawing = true;
+  const pos = getPos(e);
+  lastX = pos.x;
+  lastY = pos.y;
+}
+
+function moveDraw(e) {
+  if (!isDrawing) return;
+  e.preventDefault();
+  const pos = getPos(e);
+  dCtx.strokeStyle = "#2c3e50";
+  dCtx.lineWidth = 11;
+  dCtx.lineCap = "round";
+  dCtx.lineJoin = "round";
+  dCtx.beginPath();
+  dCtx.moveTo(lastX, lastY);
+  dCtx.lineTo(pos.x, pos.y);
+  dCtx.stroke();
+  lastX = pos.x;
+  lastY = pos.y;
+}
+
+function endDraw() {
+  isDrawing = false;
+}
+
+drawCanvas.addEventListener("mousedown", startDraw);
+drawCanvas.addEventListener("mousemove", moveDraw);
+window.addEventListener("mouseup", endDraw);
+
+drawCanvas.addEventListener("touchstart", startDraw, { passive: false });
+drawCanvas.addEventListener("touchmove", moveDraw, { passive: false });
+window.addEventListener("touchend", endDraw);
+
+// チェック表画面
+let tableScript = "hiragana";
+let tableCat = "seion";
+
+function openTableScreen(script, cat) {
+  if (script) tableScript = script;
+  if (cat) tableCat = cat;
+  showScreen("table");
+}
+
+function setTableScript(script) {
+  tableScript = script;
+  renderTable();
+}
+
+function setTableCat(cat) {
+  tableCat = cat;
+  renderTable();
+}
+
+function renderTable() {
+  document.getElementById("tabHira").classList.toggle("active", tableScript === "hiragana");
+  document.getElementById("tabKata").classList.toggle("active", tableScript === "katakana");
+
+  ["seion", "dakuon", "handakuon", "youon"].forEach(c => {
+    document.getElementById("catTab_" + c).classList.toggle("active", tableCat === c);
+  });
+
+  updateAllProgressUI();
+
+  const data = KANA_DATA[tableScript][tableCat];
+  const catChars = getCategoryChars(tableScript, tableCat);
+  const container = document.getElementById("kanaTableContainer");
+
+  let html = `<table class="kana-grid-table"><thead><tr><th>行</th>`;
+  data.cols.forEach(col => {
+    html += `<th>${col}</th>`;
+  });
+  html += `</tr></thead><tbody>`;
+
+  data.rows.forEach(r => {
+    html += `<tr><th>${r.row}</th>`;
+    r.chars.forEach(ch => {
+      if (!ch) {
+        html += `<td style="background:#f9f9f9;"></td>`;
+      } else {
+        const done = isChecked(ch);
+        const idxInCat = catChars.indexOf(ch);
+        html += `
+          <td>
+            <div class="cell-card ${done ? 'checked' : ''}">
+              <div class="cell-char" onclick="speakText('${ch}')" title="タップで発音">${ch}</div>
+              <div class="cell-btns">
+                <button class="cell-check-btn" onclick="onTableCheck('${ch}')">${done ? '✓' : '□'}</button>
+                <button class="cell-trace-btn" onclick="startPractice('${tableScript}', '${tableCat}', ${idxInCat})">なぞる</button>
+              </div>
+            </div>
+          </td>
+        `;
+      }
+    });
+    html += `</tr>`;
+  });
+
+  html += `</tbody></table>`;
+  container.innerHTML = html;
+}
+
+function onTableCheck(char) {
+  toggleCharCheck(char);
+  renderTable();
+}
+
+// キーボードショートカット（練習・テスト画面がアクティブな時）
+document.addEventListener("keydown", (e) => {
+  const practiceScreen = document.getElementById("screenPractice");
+  if (!practiceScreen || !practiceScreen.classList.contains("active")) return;
+
+  // 入力フォーム等にフォーカスがある場合は除外
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  const key = e.key;
+
+  if (e.code === "Space" || key === " ") {
+    e.preventDefault();
+    speakCurrent();
+  } else if (key === "c" || key === "C") {
+    e.preventDefault();
+    toggleCurrentCheck();
+  } else if (key === "ArrowRight") {
+    e.preventDefault();
+    const nextBtn = document.getElementById("btnNext");
+    if (nextBtn && !nextBtn.disabled) nextChar();
+  } else if (key === "ArrowLeft") {
+    e.preventDefault();
+    const prevBtn = document.getElementById("btnPrev");
+    if (prevBtn && !prevBtn.disabled) prevChar();
+  } else if (key === "d" || key === "D") {
+    e.preventDefault();
+    clearCanvas();
+  } else if (key === "a" || key === "A") {
+    if (practiceMode === "test") {
+      e.preventDefault();
+      toggleRevealAnswer();
+    }
+  }
+});
+
+// 初期化
+loadChecked();
+renderMenu();
+updateAllProgressUI();
+</script>
+</body>
+</html>
