@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>きいて なぞろう！もじれんしゅう＆テスト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
   :root {
     --primary: #ff7b54;
@@ -424,6 +427,201 @@
 
   .canvas-box.wide {
     width: 340px;
+  }
+
+  /* ペン・えもじツールバー */
+  .emoji-font {
+    font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  }
+
+  .pen-toolbar {
+    width: 100%;
+    max-width: 480px;
+    background: #fff9f4;
+    border: 2px solid #f2e2d5;
+    border-radius: 16px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pen-toolbar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pen-mode-tabs {
+    display: inline-flex;
+    background: #efe6dc;
+    border-radius: 20px;
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .pen-mode-btn {
+    border: none;
+    background: transparent;
+    border-radius: 16px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .pen-mode-btn.active {
+    background: white;
+    color: var(--primary-dark);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  .pen-size-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: bold;
+  }
+
+  .pen-size-btn {
+    border: 1px solid #d8cdc2;
+    background: white;
+    color: #555;
+    border-radius: 10px;
+    padding: 3px 8px;
+    font-size: 0.76rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pen-size-btn.active {
+    background: var(--primary);
+    border-color: var(--primary-dark);
+    color: white;
+  }
+
+  .pen-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .color-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px #d8cdc2;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+    padding: 0;
+  }
+
+  .color-swatch:hover {
+    transform: scale(1.1);
+  }
+
+  .color-swatch.active {
+    transform: scale(1.14);
+    box-shadow: 0 0 0 3px var(--primary-dark);
+  }
+
+  .color-swatch.rainbow {
+    background: conic-gradient(#ff4d4d, #ffa64d, #ffff4d, #4dff88, #4da6ff, #b84dff, #ff4da6, #ff4d4d);
+  }
+
+  .emoji-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 2px solid #e6dfd5;
+    background: white;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: transform 0.12s, border-color 0.12s, background 0.12s;
+  }
+
+  .emoji-swatch:hover {
+    transform: scale(1.1);
+    background: #fff4eb;
+  }
+
+  .emoji-swatch.active {
+    border-color: var(--primary-dark);
+    background: #ffe8dc;
+    transform: scale(1.12);
+    box-shadow: 0 2px 6px rgba(255, 123, 84, 0.25);
+  }
+
+  .emoji-more-btn {
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 12px;
+    border: 2px dashed #d0c3b6;
+    background: white;
+    color: #555;
+    font-size: 0.78rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .emoji-more-btn.open {
+    background: #fff0e6;
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+
+  .emoji-picker-panel {
+    display: none;
+    border-top: 1px dashed #e6d8cb;
+    padding-top: 8px;
+    margin-top: 2px;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .emoji-picker-panel.open {
+    display: flex;
+  }
+
+  .emoji-group-label {
+    font-size: 0.72rem;
+    font-weight: bold;
+    color: var(--muted);
+    margin: 2px 0 0 2px;
+  }
+
+  .emoji-group-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .emoji-group-grid .emoji-swatch {
+    width: 34px;
+    height: 34px;
+    font-size: 1.25rem;
   }
 
   canvas {
@@ -889,6 +1087,24 @@
       <div class="audio-and-hint">
         <button class="btn-audio" onclick="speakCurrent()">🔊 もういちど きく <span class="kbd-badge">Space</span></button>
         <button class="btn-reveal" id="btnRevealAnswer" onclick="toggleRevealAnswer()" style="display:none;">👀 こたえ（おてほん）を みる <span class="kbd-badge">A</span></button>
+      </div>
+
+      <div class="pen-toolbar" aria-label="ペンとえもじの選択">
+        <div class="pen-toolbar-top">
+          <div class="pen-mode-tabs">
+            <button type="button" class="pen-mode-btn active" id="penModeColorBtn" onclick="setPenMode('color')">🖍️ ペン</button>
+            <button type="button" class="pen-mode-btn" id="penModeEmojiBtn" onclick="setPenMode('emoji')"><span class="emoji-font" id="penModeEmojiPreview">💩</span> えもじペン</button>
+          </div>
+          <div class="pen-size-group">
+            <span>おおきさ：</span>
+            <button type="button" class="pen-size-btn" id="penSize_small" onclick="setPenSize('small')">小</button>
+            <button type="button" class="pen-size-btn active" id="penSize_medium" onclick="setPenSize('medium')">中</button>
+            <button type="button" class="pen-size-btn" id="penSize_large" onclick="setPenSize('large')">大</button>
+          </div>
+        </div>
+        <div class="pen-swatches" id="penColorSwatches"></div>
+        <div class="pen-swatches" id="penEmojiSwatches" style="display:none;"></div>
+        <div class="emoji-picker-panel" id="emojiPickerPanel"></div>
       </div>
 
       <div class="canvas-box" id="canvasBox">
@@ -1507,9 +1723,206 @@ function clearCanvas() {
   dCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
 }
 
+// ペン・Googleえもじ設定
+const PEN_STORAGE_KEY = "kana_practice_pen_v1";
+
+const PEN_COLORS = [
+  { id: "#2c3e50", label: "くろ" },
+  { id: "#e74c3c", label: "あか" },
+  { id: "#f39c12", label: "オレンジ" },
+  { id: "#2ecc71", label: "みどり" },
+  { id: "#3498db", label: "あお" },
+  { id: "#9b59b6", label: "むらさき" },
+  { id: "#ff6b9d", label: "ピンク" },
+  { id: "rainbow", label: "にじいろ" }
+];
+
+const QUICK_EMOJIS = ["💩", "⭐", "❤️", "🌈", "🌸", "🍓", "🐱", "🦖", "🚀"];
+
+const MORE_EMOJI_GROUPS = [
+  {
+    label: "おもしろ・かお",
+    emojis: ["💩", "😀", "😆", "😍", "🤩", "😎", "👻", "🤖", "👽", "👑"]
+  },
+  {
+    label: "どうぶつ",
+    emojis: ["🐱", "🐶", "🐰", "🐼", "🐻", "🦁", "🐸", "🦄", "🦖", "🐬", "🦋", "🐝"]
+  },
+  {
+    label: "たべもの・おやつ",
+    emojis: ["🍓", "🍎", "🍌", "🍉", "🍑", "🍦", "🍩", "🍰", "🍪", "🍙", "🍕", "🍭"]
+  },
+  {
+    label: "のりもの・キラキラ",
+    emojis: ["🚀", "🚗", "🚄", "✈️", "⭐", "🌟", "✨", "🌈", "🔥", "❤️", "💖", "🌸", "🌻", "🎀", "⚽", "🎵"]
+  }
+];
+
+const PEN_SIZES = {
+  small:  { lineWidth: 7,  emojiSize: 18, emojiSpacing: 16 },
+  medium: { lineWidth: 11, emojiSize: 24, emojiSpacing: 21 },
+  large:  { lineWidth: 16, emojiSize: 32, emojiSpacing: 27 }
+};
+
+let penMode = "color"; // "color" or "emoji"
+let penColor = "#2c3e50";
+let penEmoji = "💩";
+let penSize = "medium";
+let isMoreEmojisOpen = false;
+let rainbowHue = 0;
+
+function loadPenSettings() {
+  try {
+    const raw = localStorage.getItem(PEN_STORAGE_KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (data.penMode === "color" || data.penMode === "emoji") penMode = data.penMode;
+      if (typeof data.penColor === "string") penColor = data.penColor;
+      if (typeof data.penEmoji === "string" && data.penEmoji) penEmoji = data.penEmoji;
+      if (PEN_SIZES[data.penSize]) penSize = data.penSize;
+    }
+  } catch (e) {}
+}
+
+function savePenSettings() {
+  try {
+    localStorage.setItem(PEN_STORAGE_KEY, JSON.stringify({
+      penMode,
+      penColor,
+      penEmoji,
+      penSize
+    }));
+  } catch (e) {}
+}
+
+function setPenMode(mode) {
+  penMode = mode;
+  if (mode === "color") {
+    isMoreEmojisOpen = false;
+  }
+  savePenSettings();
+  renderPenToolbar();
+}
+
+function selectPenColor(color) {
+  penColor = color;
+  penMode = "color";
+  savePenSettings();
+  renderPenToolbar();
+}
+
+function selectPenEmoji(emoji) {
+  penEmoji = emoji;
+  penMode = "emoji";
+  savePenSettings();
+  renderPenToolbar();
+}
+
+function setPenSize(size) {
+  if (!PEN_SIZES[size]) return;
+  penSize = size;
+  savePenSettings();
+  renderPenToolbar();
+}
+
+function toggleMoreEmojis() {
+  isMoreEmojisOpen = !isMoreEmojisOpen;
+  renderPenToolbar();
+}
+
+function renderPenToolbar() {
+  const colorBtn = document.getElementById("penModeColorBtn");
+  const emojiBtn = document.getElementById("penModeEmojiBtn");
+  const emojiPreview = document.getElementById("penModeEmojiPreview");
+  const colorSwatches = document.getElementById("penColorSwatches");
+  const emojiSwatches = document.getElementById("penEmojiSwatches");
+  const morePanel = document.getElementById("emojiPickerPanel");
+
+  if (!colorBtn || !emojiBtn) return;
+
+  colorBtn.classList.toggle("active", penMode === "color");
+  emojiBtn.classList.toggle("active", penMode === "emoji");
+  if (emojiPreview) emojiPreview.textContent = penEmoji;
+
+  ["small", "medium", "large"].forEach(sz => {
+    const el = document.getElementById("penSize_" + sz);
+    if (el) el.classList.toggle("active", penSize === sz);
+  });
+
+  // 色スウォッチ
+  colorSwatches.style.display = penMode === "color" ? "flex" : "none";
+  colorSwatches.innerHTML = "";
+  PEN_COLORS.forEach(c => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "color-swatch" + (c.id === "rainbow" ? " rainbow" : "") + (penColor === c.id ? " active" : "");
+    if (c.id !== "rainbow") {
+      btn.style.backgroundColor = c.id;
+    }
+    btn.title = c.label;
+    btn.setAttribute("aria-label", c.label);
+    btn.onclick = () => selectPenColor(c.id);
+    colorSwatches.appendChild(btn);
+  });
+
+  // えもじスウォッチ
+  emojiSwatches.style.display = penMode === "emoji" ? "flex" : "none";
+  emojiSwatches.innerHTML = "";
+
+  // 選択中の絵文字がクイック一覧になければ先頭に表示
+  const displayQuick = QUICK_EMOJIS.includes(penEmoji)
+    ? QUICK_EMOJIS
+    : [penEmoji, ...QUICK_EMOJIS.slice(0, QUICK_EMOJIS.length - 1)];
+
+  displayQuick.forEach(em => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "emoji-swatch emoji-font" + (penEmoji === em ? " active" : "");
+    btn.textContent = em;
+    btn.title = `えもじ：${em}`;
+    btn.onclick = () => selectPenEmoji(em);
+    emojiSwatches.appendChild(btn);
+  });
+
+  const moreBtn = document.createElement("button");
+  moreBtn.type = "button";
+  moreBtn.className = "emoji-more-btn" + (isMoreEmojisOpen ? " open" : "");
+  moreBtn.textContent = isMoreEmojisOpen ? "▲ とじる" : "＋ もっと";
+  moreBtn.onclick = toggleMoreEmojis;
+  emojiSwatches.appendChild(moreBtn);
+
+  // もっとえらぶパネル
+  morePanel.classList.toggle("open", penMode === "emoji" && isMoreEmojisOpen);
+  if (penMode === "emoji" && isMoreEmojisOpen) {
+    morePanel.innerHTML = "";
+    MORE_EMOJI_GROUPS.forEach(group => {
+      const label = document.createElement("div");
+      label.className = "emoji-group-label";
+      label.textContent = group.label;
+      morePanel.appendChild(label);
+
+      const grid = document.createElement("div");
+      grid.className = "emoji-group-grid";
+      group.emojis.forEach(em => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "emoji-swatch emoji-font" + (penEmoji === em ? " active" : "");
+        btn.textContent = em;
+        btn.onclick = () => {
+          selectPenEmoji(em);
+        };
+        grid.appendChild(btn);
+      });
+      morePanel.appendChild(grid);
+    });
+  }
+}
+
 let isDrawing = false;
 let lastX = 0;
 let lastY = 0;
+let lastStampX = 0;
+let lastStampY = 0;
 
 function getPos(e) {
   const rect = drawCanvas.getBoundingClientRect();
@@ -1523,26 +1936,77 @@ function getPos(e) {
   };
 }
 
+function getCurrentStrokeColor() {
+  if (penColor === "rainbow") {
+    const color = `hsl(${rainbowHue}, 85%, 52%)`;
+    rainbowHue = (rainbowHue + 4) % 360;
+    return color;
+  }
+  return penColor;
+}
+
+function stampEmoji(x, y) {
+  const cfg = PEN_SIZES[penSize] || PEN_SIZES.medium;
+  dCtx.save();
+  dCtx.font = `${cfg.emojiSize}px "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+  dCtx.textAlign = "center";
+  dCtx.textBaseline = "middle";
+  dCtx.fillText(penEmoji, x, y + 1);
+  dCtx.restore();
+}
+
 function startDraw(e) {
   e.preventDefault();
   isDrawing = true;
   const pos = getPos(e);
   lastX = pos.x;
   lastY = pos.y;
+  lastStampX = pos.x;
+  lastStampY = pos.y;
+
+  if (penMode === "emoji") {
+    stampEmoji(pos.x, pos.y);
+  } else {
+    const cfg = PEN_SIZES[penSize] || PEN_SIZES.medium;
+    dCtx.fillStyle = getCurrentStrokeColor();
+    dCtx.beginPath();
+    dCtx.arc(pos.x, pos.y, cfg.lineWidth / 2, 0, Math.PI * 2);
+    dCtx.fill();
+  }
 }
 
 function moveDraw(e) {
   if (!isDrawing) return;
   e.preventDefault();
   const pos = getPos(e);
-  dCtx.strokeStyle = "#2c3e50";
-  dCtx.lineWidth = 11;
-  dCtx.lineCap = "round";
-  dCtx.lineJoin = "round";
-  dCtx.beginPath();
-  dCtx.moveTo(lastX, lastY);
-  dCtx.lineTo(pos.x, pos.y);
-  dCtx.stroke();
+  const cfg = PEN_SIZES[penSize] || PEN_SIZES.medium;
+
+  if (penMode === "emoji") {
+    const spacing = cfg.emojiSpacing;
+    let dx = pos.x - lastStampX;
+    let dy = pos.y - lastStampY;
+    let dist = Math.hypot(dx, dy);
+
+    while (dist >= spacing) {
+      const ratio = spacing / dist;
+      lastStampX += dx * ratio;
+      lastStampY += dy * ratio;
+      stampEmoji(lastStampX, lastStampY);
+      dx = pos.x - lastStampX;
+      dy = pos.y - lastStampY;
+      dist = Math.hypot(dx, dy);
+    }
+  } else {
+    dCtx.strokeStyle = getCurrentStrokeColor();
+    dCtx.lineWidth = cfg.lineWidth;
+    dCtx.lineCap = "round";
+    dCtx.lineJoin = "round";
+    dCtx.beginPath();
+    dCtx.moveTo(lastX, lastY);
+    dCtx.lineTo(pos.x, pos.y);
+    dCtx.stroke();
+  }
+
   lastX = pos.x;
   lastY = pos.y;
 }
@@ -1671,8 +2135,13 @@ document.addEventListener("keydown", (e) => {
 
 // 初期化
 loadChecked();
+loadPenSettings();
+renderPenToolbar();
 renderMenu();
 updateAllProgressUI();
+if (document.fonts && document.fonts.load) {
+  document.fonts.load('24px "Noto Color Emoji"').catch(() => {});
+}
 </script>
 </body>
 </html>
