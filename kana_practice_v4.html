@@ -312,6 +312,115 @@
     box-shadow: 0 1px 0 #7d3c98;
   }
 
+  /* スマホ用QRコードカード */
+  .qr-card {
+    margin-top: 22px;
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .qr-img-box {
+    width: 148px;
+    height: 148px;
+    border: 2px solid #f0e6dc;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    padding: 6px;
+  }
+
+  .qr-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .qr-fallback-text {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 8px;
+  }
+
+  .qr-info {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .qr-info h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    color: #444;
+  }
+
+  .qr-info p {
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .qr-url-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .qr-url-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid #d0c7be;
+    font-size: 0.82rem;
+    font-family: monospace;
+    color: #333;
+    background: #fafafa;
+  }
+
+  .qr-btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: none;
+    background: var(--secondary);
+    color: white;
+    font-size: 0.82rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .qr-btn.sub {
+    background: #ececec;
+    color: #444;
+  }
+
+  .qr-note {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: #b96a1f;
+    background: #fff8eb;
+    border: 1px solid #f5deb3;
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: none;
+  }
+
+  .qr-note.show {
+    display: block;
+  }
+
   /* 練習・テスト画面 */
   .practice-header {
     display: flex;
@@ -351,6 +460,22 @@
     background: #fff3cd;
     border-color: #f1c40f;
     color: #856404;
+  }
+
+  .eval-level-select {
+    background: #fff;
+    border: 1px solid #d4c4b5;
+    border-radius: 16px;
+    padding: 4px 10px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    font-family: inherit;
+    color: #444;
+    cursor: pointer;
+  }
+
+  .practice-controls-top {
+    flex-wrap: wrap;
   }
 
   .canvas-area-wrapper {
@@ -642,11 +767,148 @@
     cursor: crosshair;
   }
 
+  /* 文字評価オーバーレイ */
+  .eval-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(2px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    text-align: center;
+    animation: evalFadeIn 0.18s ease-out;
+  }
+
+  .eval-overlay.show {
+    display: flex;
+  }
+
+  @keyframes evalFadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes evalPop {
+    0% { transform: scale(0.4) rotate(-12deg); opacity: 0; }
+    70% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .eval-stamp {
+    width: 92px;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+    animation: evalPop 0.35s cubic-bezier(0.22, 1.2, 0.36, 1);
+  }
+
+  .eval-title {
+    font-size: 1.35rem;
+    font-weight: bold;
+    margin: 0 0 4px;
+  }
+
+  .eval-title.hanamaru { color: #e74c3c; }
+  .eval-title.maru { color: #e67e22; }
+  .eval-title.retry { color: #5d6d7e; }
+
+  .eval-score {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #666;
+    background: rgba(0,0,0,0.06);
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+  }
+
+  .eval-hint {
+    font-size: 0.84rem;
+    color: #444;
+    margin: 0 0 12px;
+    line-height: 1.4;
+  }
+
+  .eval-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .eval-action-btn {
+    border: none;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.1s;
+  }
+
+  .eval-action-btn:active {
+    transform: translateY(1px);
+  }
+
+  .eval-action-btn.primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 0 var(--primary-dark);
+  }
+
+  .eval-action-btn.retry {
+    background: #3498db;
+    color: white;
+    box-shadow: 0 2px 0 #2980b9;
+  }
+
+  .eval-action-btn.skip {
+    background: #95a5a6;
+    color: white;
+    box-shadow: 0 2px 0 #7f8c8d;
+  }
+
+  .eval-action-btn.secondary {
+    background: #ececec;
+    color: #444;
+  }
+
   .check-row {
     margin-bottom: 14px;
     width: 100%;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-eval {
+    background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-size: 1.02rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #d9534f;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.1s;
+  }
+
+  .btn-eval:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #d9534f;
   }
 
   .btn-check {
@@ -1071,6 +1333,25 @@
         <button class="btn-test-start" onclick="startTest('katakana')">🎲 カタカナテスト スタート！</button>
       </div>
     </div>
+
+    <!-- スマホ読み込み用QRコード -->
+    <div class="qr-card" id="qrCard">
+      <div class="qr-img-box" id="qrImgBox">
+        <img id="qrCodeImg" alt="スマホで開くためのQRコード">
+      </div>
+      <div class="qr-info">
+        <h3>📱 スマホ・タブレットで ひらく（QRコード）</h3>
+        <p>カメラで よみとると、スマホや タブレットでも そのまま れんしゅうできます。</p>
+        <div class="qr-url-row">
+          <input type="text" class="qr-url-input" id="qrUrlInput" placeholder="https://example.com/kana_practice_v4.html" aria-label="QRコードにするURL">
+          <button type="button" class="qr-btn" onclick="applyCustomQrUrl()">更新</button>
+          <button type="button" class="qr-btn sub" onclick="resetQrUrl()">現在のURL</button>
+        </div>
+        <div class="qr-note" id="qrLocalNote">
+          ※ いまはローカルファイル（または localhost）で開いています。スマホから開くには、公開URLや同じWi-Fi内のPCのIPアドレス（例：http://192.168.x.x:8080/kana_practice_v4.html）を入力して「更新」を押してください。
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- 練習・テスト画面 -->
@@ -1080,6 +1361,12 @@
       <div class="practice-controls-top">
         <button class="toggle-btn" id="btnShuffleToggle" onclick="toggleShuffle()">じゅんばん</button>
         <button class="toggle-btn on" id="btnGuideToggle" onclick="toggleGuide()">うすいもじ：あり</button>
+        <button class="toggle-btn on" id="btnEvalToggle" onclick="toggleEvalEnabled()">💮 はんてい：ON</button>
+        <select class="eval-level-select" id="evalLevelSelect" onchange="setEvalLevel(this.value)" aria-label="はんていレベル">
+          <option value="easy">レベル：やさしい</option>
+          <option value="normal" selected>レベル：ふつう</option>
+          <option value="strict">レベル：きびしい</option>
+        </select>
       </div>
     </div>
 
@@ -1110,9 +1397,19 @@
       <div class="canvas-box" id="canvasBox">
         <canvas id="guideCanvas" width="300" height="300"></canvas>
         <canvas id="drawCanvas" width="300" height="300"></canvas>
+        <div class="eval-overlay" id="evalOverlay" role="status" aria-live="polite">
+          <div class="eval-stamp" id="evalStamp"></div>
+          <div class="eval-title" id="evalTitle"></div>
+          <div class="eval-score" id="evalScore"></div>
+          <p class="eval-hint" id="evalHint"></p>
+          <div class="eval-actions" id="evalActions"></div>
+        </div>
       </div>
 
       <div class="check-row">
+        <button class="btn-eval" id="btnEvaluate" onclick="evaluateDrawing()">
+          💮 はんていする <span class="kbd-badge">Enter</span>
+        </button>
         <button class="btn-check" id="btnCheckCurrent" onclick="toggleCurrentCheck()">
           <span id="checkIcon">⬜</span> できた！チェック <span class="kbd-badge">C</span>
         </button>
@@ -1126,6 +1423,7 @@
 
       <div class="shortcut-guide" aria-label="キーボードショートカット一覧">
         <span><kbd>Space</kbd> おんせい</span>
+        <span><kbd>Enter</kbd> はんてい</span>
         <span><kbd>A</kbd> こたえ表示</span>
         <span><kbd>C</kbd> チェック</span>
         <span><kbd>D</kbd> けす</span>
@@ -1721,6 +2019,425 @@ function drawGuide() {
 
 function clearCanvas() {
   dCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+  hideEvalOverlay();
+}
+
+// =====================================
+// ① メインページ用 QRコード機能
+// =====================================
+const QR_STORAGE_KEY = "kana_practice_qr_url_v1";
+
+function isLocalOnlyUrl(urlStr) {
+  try {
+    const u = new URL(urlStr);
+    if (u.protocol === "file:") return true;
+    const h = u.hostname.toLowerCase();
+    if (h === "localhost" || h === "127.0.0.1" || h === "::1") return true;
+    return false;
+  } catch (e) {
+    return true;
+  }
+}
+
+function renderQrImage(urlStr) {
+  const img = document.getElementById("qrCodeImg");
+  const box = document.getElementById("qrImgBox");
+  const note = document.getElementById("qrLocalNote");
+  if (!img || !box) return;
+
+  const target = (urlStr || "").trim() || window.location.href;
+  const encoded = encodeURIComponent(target);
+
+  if (note) {
+    note.classList.toggle("show", isLocalOnlyUrl(target));
+  }
+
+  let triedFallback = false;
+  img.style.display = "block";
+  const oldFallback = box.querySelector(".qr-fallback-text");
+  if (oldFallback) oldFallback.remove();
+
+  img.onerror = () => {
+    if (!triedFallback) {
+      triedFallback = true;
+      img.src = `https://quickchart.io/qr?size=160&margin=2&text=${encoded}`;
+    } else {
+      img.style.display = "none";
+      const msg = document.createElement("div");
+      msg.className = "qr-fallback-text";
+      msg.textContent = "QRコードを表示するにはインターネット接続が必要です";
+      box.appendChild(msg);
+    }
+  };
+  img.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=6&data=${encoded}`;
+}
+
+function initQrCode() {
+  const input = document.getElementById("qrUrlInput");
+  if (!input) return;
+  let saved = "";
+  try {
+    saved = localStorage.getItem(QR_STORAGE_KEY) || "";
+  } catch (e) {}
+  const initialUrl = saved || window.location.href;
+  input.value = initialUrl;
+  renderQrImage(initialUrl);
+}
+
+function applyCustomQrUrl() {
+  const input = document.getElementById("qrUrlInput");
+  if (!input) return;
+  const val = input.value.trim();
+  if (!val) {
+    resetQrUrl();
+    return;
+  }
+  try {
+    localStorage.setItem(QR_STORAGE_KEY, val);
+  } catch (e) {}
+  renderQrImage(val);
+}
+
+function resetQrUrl() {
+  const input = document.getElementById("qrUrlInput");
+  try {
+    localStorage.removeItem(QR_STORAGE_KEY);
+  } catch (e) {}
+  const cur = window.location.href;
+  if (input) input.value = cur;
+  renderQrImage(cur);
+}
+
+// =====================================
+// ② 書いた文字の評価機能（デフォルトON・レベル調整可）
+// =====================================
+const EVAL_STORAGE_KEY = "kana_practice_eval_v1";
+
+const EVAL_LEVELS = {
+  easy: {
+    label: "やさしい",
+    tolStroke: 44,
+    userDilate: 18,
+    hanamaruScore: 0.72,
+    hanamaruMin: 0.65,
+    maruScore: 0.50,
+    maruMin: 0.45
+  },
+  normal: {
+    label: "ふつう",
+    tolStroke: 32,
+    userDilate: 15,
+    hanamaruScore: 0.80,
+    hanamaruMin: 0.74,
+    maruScore: 0.60,
+    maruMin: 0.55
+  },
+  strict: {
+    label: "きびしい",
+    tolStroke: 20,
+    userDilate: 12,
+    hanamaruScore: 0.86,
+    hanamaruMin: 0.82,
+    maruScore: 0.68,
+    maruMin: 0.64
+  }
+};
+
+let evalEnabled = true; // デフォルトON
+let evalLevel = "normal";
+
+function loadEvalSettings() {
+  try {
+    const raw = localStorage.getItem(EVAL_STORAGE_KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (typeof data.evalEnabled === "boolean") evalEnabled = data.evalEnabled;
+      if (EVAL_LEVELS[data.evalLevel]) evalLevel = data.evalLevel;
+    }
+  } catch (e) {}
+}
+
+function saveEvalSettings() {
+  try {
+    localStorage.setItem(EVAL_STORAGE_KEY, JSON.stringify({
+      evalEnabled,
+      evalLevel
+    }));
+  } catch (e) {}
+}
+
+function toggleEvalEnabled() {
+  evalEnabled = !evalEnabled;
+  saveEvalSettings();
+  updateEvalUI();
+  if (!evalEnabled) {
+    hideEvalOverlay();
+  }
+}
+
+function setEvalLevel(level) {
+  if (!EVAL_LEVELS[level]) return;
+  evalLevel = level;
+  saveEvalSettings();
+  updateEvalUI();
+}
+
+function updateEvalUI() {
+  const toggleBtn = document.getElementById("btnEvalToggle");
+  const levelSel = document.getElementById("evalLevelSelect");
+  const evalBtn = document.getElementById("btnEvaluate");
+
+  if (toggleBtn) {
+    toggleBtn.textContent = evalEnabled ? "💮 はんてい：ON" : "💮 はんてい：OFF";
+    toggleBtn.classList.toggle("on", evalEnabled);
+  }
+  if (levelSel) {
+    levelSel.value = evalLevel;
+    levelSel.style.display = evalEnabled ? "inline-block" : "none";
+  }
+  if (evalBtn) {
+    evalBtn.style.display = evalEnabled ? "inline-flex" : "none";
+  }
+}
+
+function hideEvalOverlay() {
+  const overlay = document.getElementById("evalOverlay");
+  if (overlay) overlay.classList.remove("show");
+}
+
+function getHanamaruSvg() {
+  return `<svg viewBox="0 0 120 120" width="90" height="90" aria-hidden="true">
+    <g fill="none" stroke="#e74c3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="60" cy="24" r="14" fill="#ffe5e2"/>
+      <circle cx="88" cy="38" r="14" fill="#ffe5e2"/>
+      <circle cx="92" cy="70" r="14" fill="#ffe5e2"/>
+      <circle cx="72" cy="94" r="14" fill="#ffe5e2"/>
+      <circle cx="42" cy="92" r="14" fill="#ffe5e2"/>
+      <circle cx="26" cy="66" r="14" fill="#ffe5e2"/>
+      <circle cx="34" cy="36" r="14" fill="#ffe5e2"/>
+      <circle cx="60" cy="60" r="24" fill="#fff5f4" stroke-width="5.5"/>
+      <path d="M60 44 C70 44 74 54 68 62 C62 70 48 68 48 58 C48 50 56 48 62 54" stroke-width="4.5"/>
+    </g>
+  </svg>`;
+}
+
+function getMaruSvg() {
+  return `<svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true">
+    <circle cx="60" cy="60" r="42" fill="#fff6eb" stroke="#f39c12" stroke-width="10"/>
+  </svg>`;
+}
+
+function getRetrySvg() {
+  return `<svg viewBox="0 0 120 120" width="76" height="76" aria-hidden="true">
+    <circle cx="60" cy="60" r="44" fill="#eef4fa" stroke="#5dade2" stroke-width="6"/>
+    <path d="M40 54 A22 22 0 1 1 44 76" fill="none" stroke="#3498db" stroke-width="8" stroke-linecap="round"/>
+    <polygon points="36,42 52,52 36,60" fill="#3498db"/>
+  </svg>`;
+}
+
+function evaluateDrawing() {
+  if (!evalEnabled) return;
+
+  const char = activeList[currentIndex];
+  if (!char) return;
+
+  // テストモード時は判定時におてほんも薄く表示して比較しやすくする
+  if (practiceMode === "test" && !isAnswerRevealed) {
+    isAnswerRevealed = true;
+    const btn = document.getElementById("btnRevealAnswer");
+    if (btn) btn.innerHTML = '🙈 こたえを かくす <span class="kbd-badge">A</span>';
+    drawGuide();
+  }
+
+  const w = drawCanvas.width;
+  const h = drawCanvas.height;
+  const scale = 0.25;
+  const sw = Math.round(w * scale);
+  const sh = Math.round(h * scale);
+
+  const lvl = EVAL_LEVELS[evalLevel] || EVAL_LEVELS.normal;
+  const extraEmojiTol = (penMode === "emoji") ? 10 : 0;
+  const fontSize = (char.length >= 2 ? 155 : 210) * scale;
+  const cx = (w / 2) * scale;
+  const cy = (h / 2 + 10) * scale;
+
+  // 1. 見本コアマスク
+  const refCanvas = document.createElement("canvas");
+  refCanvas.width = sw;
+  refCanvas.height = sh;
+  const rCtx = refCanvas.getContext("2d");
+  rCtx.fillStyle = "#000";
+  rCtx.font = `bold ${fontSize}px "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif`;
+  rCtx.textAlign = "center";
+  rCtx.textBaseline = "middle";
+  rCtx.fillText(char, cx, cy);
+
+  // 2. 見本許容ゾーンマスク（太めの輪郭＋塗り）
+  const tolCanvas = document.createElement("canvas");
+  tolCanvas.width = sw;
+  tolCanvas.height = sh;
+  const tCtx = tolCanvas.getContext("2d");
+  tCtx.fillStyle = "#000";
+  tCtx.strokeStyle = "#000";
+  tCtx.lineJoin = "round";
+  tCtx.lineCap = "round";
+  tCtx.lineWidth = (lvl.tolStroke + extraEmojiTol) * scale;
+  tCtx.font = `bold ${fontSize}px "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif`;
+  tCtx.textAlign = "center";
+  tCtx.textBaseline = "middle";
+  tCtx.strokeText(char, cx, cy);
+  tCtx.fillText(char, cx, cy);
+
+  // 3. ユーザー描画（通常）
+  const userRawCanvas = document.createElement("canvas");
+  userRawCanvas.width = sw;
+  userRawCanvas.height = sh;
+  const urCtx = userRawCanvas.getContext("2d");
+  urCtx.drawImage(drawCanvas, 0, 0, sw, sh);
+
+  // 4. ユーザー描画（膨張：中心線をなぞっても十分カバー判定されるようにする）
+  const userDilCanvas = document.createElement("canvas");
+  userDilCanvas.width = sw;
+  userDilCanvas.height = sh;
+  const udCtx = userDilCanvas.getContext("2d");
+  const dilR = lvl.userDilate * scale;
+  udCtx.drawImage(drawCanvas, 0, 0, sw, sh);
+  const steps = 12;
+  for (let i = 0; i < steps; i++) {
+    const ang = (Math.PI * 2 * i) / steps;
+    udCtx.drawImage(drawCanvas, Math.cos(ang) * dilR, Math.sin(ang) * dilR, sw, sh);
+    udCtx.drawImage(drawCanvas, Math.cos(ang) * dilR * 0.5, Math.sin(ang) * dilR * 0.5, sw, sh);
+  }
+
+  const refData = rCtx.getImageData(0, 0, sw, sh).data;
+  const tolData = tCtx.getImageData(0, 0, sw, sh).data;
+  const urData = urCtx.getImageData(0, 0, sw, sh).data;
+  const udData = udCtx.getImageData(0, 0, sw, sh).data;
+
+  let refCount = 0;
+  let coveredRefCount = 0;
+  let userCount = 0;
+  let insideUserCount = 0;
+
+  for (let i = 3; i < refData.length; i += 4) {
+    const isRef = refData[i] > 64;
+    const isTol = tolData[i] > 40;
+    const isUserRaw = urData[i] > 30;
+    const isUserDil = udData[i] > 30;
+
+    if (isRef) {
+      refCount++;
+      if (isUserDil) coveredRefCount++;
+    }
+    if (isUserRaw) {
+      userCount++;
+      if (isTol) insideUserCount++;
+    }
+  }
+
+  const coverage = refCount > 0 ? coveredRefCount / refCount : 0;
+  const precision = userCount > 0 ? insideUserCount / userCount : 0;
+  const score = (coverage + precision) > 0 ? (2 * coverage * precision) / (coverage + precision) : 0;
+  const scorePct = Math.round(score * 100);
+
+  let grade = "retry";
+  if (userCount >= 12) {
+    if (score >= lvl.hanamaruScore && coverage >= lvl.hanamaruMin && precision >= lvl.hanamaruMin) {
+      grade = "hanamaru";
+    } else if (score >= lvl.maruScore && coverage >= lvl.maruMin && precision >= lvl.maruMin) {
+      grade = "maru";
+    }
+  }
+
+  showEvalResult(grade, scorePct, coverage, precision, userCount);
+}
+
+function showEvalResult(grade, scorePct, coverage, precision, userCount) {
+  const overlay = document.getElementById("evalOverlay");
+  const stampEl = document.getElementById("evalStamp");
+  const titleEl = document.getElementById("evalTitle");
+  const scoreEl = document.getElementById("evalScore");
+  const hintEl = document.getElementById("evalHint");
+  const actionsEl = document.getElementById("evalActions");
+
+  const canGoNext = (currentIndex < activeList.length - 1) || (practiceMode === "test");
+  const nextLabel = (practiceMode === "test" && currentIndex === activeList.length - 1)
+    ? "けっかを みる →"
+    : "つぎの もじへ →";
+
+  if (grade === "hanamaru") {
+    stampEl.innerHTML = getHanamaruSvg();
+    titleEl.className = "eval-title hanamaru";
+    titleEl.textContent = "はなまる！";
+    scoreEl.textContent = `スコア：${scorePct}てん（レベル：${EVAL_LEVELS[evalLevel].label}）`;
+    hintEl.textContent = "とっても じょうずに かけたね！すごい！";
+
+    // 花丸なら自動でチェックを入れる
+    const char = activeList[currentIndex];
+    if (char && !isChecked(char)) {
+      toggleCharCheck(char);
+      updateCheckButtonUI();
+    }
+
+    actionsEl.innerHTML = `
+      ${canGoNext ? `<button type="button" class="eval-action-btn primary" onclick="nextFromEval()">${nextLabel}</button>` : ""}
+      <button type="button" class="eval-action-btn secondary" onclick="retryFromEval()">もういちど かく</button>
+    `;
+  } else if (grade === "maru") {
+    stampEl.innerHTML = getMaruSvg();
+    titleEl.className = "eval-title maru";
+    titleEl.textContent = "まる！";
+    scoreEl.textContent = `スコア：${scorePct}てん（レベル：${EVAL_LEVELS[evalLevel].label}）`;
+    hintEl.textContent = "いいかんじ！よく かけたね！";
+
+    // 丸でも自動でチェックを入れる
+    const char = activeList[currentIndex];
+    if (char && !isChecked(char)) {
+      toggleCharCheck(char);
+      updateCheckButtonUI();
+    }
+
+    actionsEl.innerHTML = `
+      ${canGoNext ? `<button type="button" class="eval-action-btn primary" onclick="nextFromEval()">${nextLabel}</button>` : ""}
+      <button type="button" class="eval-action-btn secondary" onclick="retryFromEval()">もういちど かく</button>
+    `;
+  } else {
+    stampEl.innerHTML = getRetrySvg();
+    titleEl.className = "eval-title retry";
+    titleEl.textContent = "もうちょっと！";
+    scoreEl.textContent = userCount < 12
+      ? "まだ あまり かけていないよ"
+      : `スコア：${scorePct}てん（レベル：${EVAL_LEVELS[evalLevel].label}）`;
+
+    if (userCount < 12) {
+      hintEl.textContent = "まずは もじを なぞって 書いてみよう！";
+    } else if (coverage < precision) {
+      hintEl.textContent = "もじの ぜんたいを さいごまで なぞってみよう！";
+    } else {
+      hintEl.textContent = "おてほんの せんに そって ゆっくり 書いてみよう！";
+    }
+
+    actionsEl.innerHTML = `
+      <button type="button" class="eval-action-btn retry" onclick="retryFromEval()">🔄 もう一度</button>
+      ${canGoNext ? `<button type="button" class="eval-action-btn skip" onclick="skipFromEval()">⏭️ スキップして次へ</button>` : ""}
+    `;
+  }
+
+  overlay.classList.add("show");
+}
+
+function retryFromEval() {
+  clearCanvas();
+}
+
+function skipFromEval() {
+  hideEvalOverlay();
+  nextChar();
+}
+
+function nextFromEval() {
+  hideEvalOverlay();
+  nextChar();
 }
 
 // ペン・Googleえもじ設定
@@ -2111,6 +2828,17 @@ document.addEventListener("keydown", (e) => {
   if (e.code === "Space" || key === " ") {
     e.preventDefault();
     speakCurrent();
+  } else if (key === "Enter") {
+    if (evalEnabled) {
+      e.preventDefault();
+      const overlay = document.getElementById("evalOverlay");
+      if (overlay && overlay.classList.contains("show")) {
+        const primaryBtn = overlay.querySelector(".eval-action-btn.primary");
+        if (primaryBtn) primaryBtn.click();
+      } else {
+        evaluateDrawing();
+      }
+    }
   } else if (key === "c" || key === "C") {
     e.preventDefault();
     toggleCurrentCheck();
@@ -2136,7 +2864,10 @@ document.addEventListener("keydown", (e) => {
 // 初期化
 loadChecked();
 loadPenSettings();
+loadEvalSettings();
 renderPenToolbar();
+updateEvalUI();
+initQrCode();
 renderMenu();
 updateAllProgressUI();
 if (document.fonts && document.fonts.load) {
