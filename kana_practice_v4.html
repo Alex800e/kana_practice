@@ -422,28 +422,76 @@
   }
 
   /* 練習・テスト画面 */
-  .practice-header {
+  .canvas-area-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: white;
+    border-radius: 20px;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  .practice-top-bar {
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
-    margin-bottom: 12px;
-    background: white;
-    padding: 10px 14px;
-    border-radius: 14px;
-    border: 2px solid var(--border);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f2ebe3;
   }
 
   .practice-title {
     font-weight: bold;
     font-size: 1rem;
+    color: #444;
   }
 
-  .practice-controls-top {
+  .audio-and-hint {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 8px;
+  }
+
+  .practice-canvas-col {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .practice-controls-col {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
     align-items: center;
+  }
+
+  .practice-settings-bar {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #faf7f2;
+    border: 1px solid #eadfd3;
+    border-radius: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .practice-settings-label {
+    font-size: 0.78rem;
+    font-weight: bold;
+    color: var(--muted);
+    margin-right: 2px;
   }
 
   .toggle-btn {
@@ -451,7 +499,7 @@
     border: 1px solid #ccc;
     border-radius: 20px;
     padding: 5px 12px;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: bold;
     cursor: pointer;
   }
@@ -466,7 +514,7 @@
     background: #fff;
     border: 1px solid #d4c4b5;
     border-radius: 16px;
-    padding: 4px 10px;
+    padding: 5px 10px;
     font-size: 0.82rem;
     font-weight: bold;
     font-family: inherit;
@@ -474,37 +522,13 @@
     cursor: pointer;
   }
 
-  .practice-controls-top {
-    flex-wrap: wrap;
-  }
-
-  .canvas-area-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: white;
-    border-radius: 20px;
-    padding: 16px;
-    border: 2px solid var(--border);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  }
-
-  .audio-and-hint {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    width: 100%;
-  }
-
   .btn-audio {
     background: #3498db;
     color: white;
     border: none;
     border-radius: 30px;
-    padding: 10px 20px;
-    font-size: 1rem;
+    padding: 8px 16px;
+    font-size: 0.92rem;
     font-weight: bold;
     cursor: pointer;
     box-shadow: 0 3px 0 #2980b9;
@@ -523,8 +547,8 @@
     color: white;
     border: none;
     border-radius: 30px;
-    padding: 10px 18px;
-    font-size: 0.95rem;
+    padding: 8px 14px;
+    font-size: 0.9rem;
     font-weight: bold;
     cursor: pointer;
     box-shadow: 0 3px 0 #d68910;
@@ -540,18 +564,18 @@
 
   .canvas-box {
     position: relative;
-    width: 300px;
-    height: 300px;
+    width: 340px;
+    aspect-ratio: 1 / 1;
     border: 4px solid #ff9a76;
     border-radius: 18px;
     background: #fff;
     touch-action: none;
     overflow: hidden;
-    margin-bottom: 14px;
   }
 
   .canvas-box.wide {
-    width: 340px;
+    width: 386px;
+    aspect-ratio: 340 / 300;
   }
 
   /* ペン・えもじツールバー */
@@ -566,7 +590,8 @@
     border: 2px solid #f2e2d5;
     border-radius: 16px;
     padding: 10px 12px;
-    margin-bottom: 12px;
+    margin-top: 12px;
+    margin-bottom: 2px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -772,14 +797,15 @@
     position: absolute;
     inset: 0;
     z-index: 5;
-    background: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(2px);
     display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 14px;
+    padding: 12px;
     text-align: center;
+    overflow-y: auto;
     animation: evalFadeIn 0.18s ease-out;
   }
 
@@ -1228,16 +1254,209 @@
     color: #333;
   }
 
-  @media (max-width: 520px) {
+  /* スマホ縦向き（書くエリアを最大限大きく） */
+  @media (max-width: 600px) {
     .kbd-badge, .shortcut-guide {
       display: none;
     }
+    header {
+      padding: 8px 12px;
+    }
+    header h1 {
+      font-size: 0.98rem;
+    }
+    .nav-btn {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+    }
+    .container {
+      padding: 8px;
+    }
+    .canvas-area-wrapper {
+      padding: 10px 8px 14px;
+      border-radius: 16px;
+    }
+    .practice-top-bar {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+    }
+    .practice-title {
+      font-size: 0.92rem;
+    }
+    .btn-audio, .btn-reveal {
+      padding: 7px 13px;
+      font-size: 0.86rem;
+    }
     .canvas-box {
-      width: 270px;
-      height: 270px;
+      width: min(calc(100vw - 32px), 420px);
+      height: auto;
+      aspect-ratio: 1 / 1;
     }
     .canvas-box.wide {
-      width: 300px;
+      width: min(calc(100vw - 26px), 440px);
+      height: auto;
+      aspect-ratio: 340 / 300;
+    }
+    .btn-eval, .btn-check {
+      padding: 9px 16px;
+      font-size: 0.94rem;
+    }
+    .btn-nav {
+      padding: 10px 8px;
+      font-size: 0.9rem;
+    }
+  }
+
+  /* スマホ横向き（左に大きく書くエリア、右に操作パネル） */
+  @media (orientation: landscape) and (max-height: 600px) and (min-width: 520px) {
+    .kbd-badge, .shortcut-guide {
+      display: none;
+    }
+    header {
+      padding: 5px 12px;
+    }
+    header h1 {
+      font-size: 0.92rem;
+    }
+    .nav-btn {
+      padding: 4px 10px;
+      font-size: 0.8rem;
+    }
+    .container {
+      max-width: 100%;
+      padding: 6px 10px;
+    }
+    #screenPractice .canvas-area-wrapper {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 12px;
+      row-gap: 6px;
+      align-items: start;
+      padding: 8px 10px;
+      border-radius: 14px;
+    }
+    #screenPractice .practice-canvas-col {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      width: auto;
+      margin-bottom: 0;
+      align-self: center;
+    }
+    #screenPractice .canvas-box {
+      height: calc(100vh - 68px);
+      height: calc(100dvh - 68px);
+      width: calc(100vh - 68px);
+      width: calc(100dvh - 68px);
+      max-height: 440px;
+      max-width: 440px;
+      min-height: 220px;
+      min-width: 220px;
+      aspect-ratio: 1 / 1;
+      border-width: 3px;
+    }
+    #screenPractice .canvas-box.wide {
+      height: calc(100vh - 68px);
+      height: calc(100dvh - 68px);
+      width: calc((100vh - 68px) * 1.1333);
+      width: calc((100dvh - 68px) * 1.1333);
+      max-height: 420px;
+      max-width: min(56vw, 476px);
+      aspect-ratio: 340 / 300;
+    }
+    #screenPractice .practice-top-bar {
+      grid-column: 2;
+      grid-row: 1;
+      margin-bottom: 0;
+      padding-bottom: 5px;
+      gap: 6px;
+    }
+    #screenPractice .practice-title {
+      font-size: 0.88rem;
+    }
+    #screenPractice .btn-audio,
+    #screenPractice .btn-reveal {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+    #screenPractice .practice-controls-col {
+      grid-column: 2;
+      grid-row: 2;
+      align-items: stretch;
+      max-height: calc(100dvh - 114px);
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    #screenPractice .check-row {
+      margin-bottom: 8px;
+      gap: 6px;
+      justify-content: flex-start;
+    }
+    #screenPractice .btn-eval,
+    #screenPractice .btn-check {
+      flex: 1;
+      justify-content: center;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+    #screenPractice .bottom-nav {
+      max-width: none;
+      gap: 6px;
+    }
+    #screenPractice .btn-nav {
+      padding: 8px 6px;
+      font-size: 0.84rem;
+    }
+    #screenPractice .pen-toolbar {
+      max-width: none;
+      margin-top: 8px;
+      padding: 7px 9px;
+      gap: 6px;
+    }
+    #screenPractice .pen-mode-btn {
+      padding: 4px 9px;
+      font-size: 0.78rem;
+    }
+    #screenPractice .color-swatch {
+      width: 28px;
+      height: 28px;
+    }
+    #screenPractice .emoji-swatch {
+      width: 32px;
+      height: 32px;
+      font-size: 1.15rem;
+    }
+    #screenPractice .practice-settings-bar {
+      max-width: none;
+      margin-top: 8px;
+      padding: 7px 8px;
+      gap: 6px;
+      justify-content: flex-start;
+    }
+    #screenPractice .toggle-btn,
+    #screenPractice .eval-level-select {
+      padding: 4px 9px;
+      font-size: 0.76rem;
+    }
+    #screenPractice .eval-stamp {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 4px;
+    }
+    #screenPractice .eval-stamp svg {
+      width: 66px;
+      height: 66px;
+    }
+    #screenPractice .eval-title {
+      font-size: 1.15rem;
+    }
+    #screenPractice .eval-hint {
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+    }
+    #screenPractice .eval-action-btn {
+      padding: 6px 12px;
+      font-size: 0.82rem;
     }
   }
 </style>
@@ -1356,79 +1575,84 @@
 
   <!-- 練習・テスト画面 -->
   <div id="screenPractice" class="screen">
-    <div class="practice-header">
-      <div class="practice-title" id="practiceTitle">ひらがな・清音 1 / 46</div>
-      <div class="practice-controls-top">
-        <button class="toggle-btn" id="btnShuffleToggle" onclick="toggleShuffle()">じゅんばん</button>
-        <button class="toggle-btn on" id="btnGuideToggle" onclick="toggleGuide()">うすいもじ：あり</button>
-        <button class="toggle-btn on" id="btnEvalToggle" onclick="toggleEvalEnabled()">💮 はんてい：ON</button>
-        <select class="eval-level-select" id="evalLevelSelect" onchange="setEvalLevel(this.value)" aria-label="はんていレベル">
-          <option value="easy">レベル：やさしい</option>
-          <option value="normal" selected>レベル：ふつう</option>
-          <option value="strict">レベル：きびしい</option>
-        </select>
-      </div>
-    </div>
-
     <div class="canvas-area-wrapper">
-      <div class="audio-and-hint">
-        <button class="btn-audio" onclick="speakCurrent()">🔊 もういちど きく <span class="kbd-badge">Space</span></button>
-        <button class="btn-reveal" id="btnRevealAnswer" onclick="toggleRevealAnswer()" style="display:none;">👀 こたえ（おてほん）を みる <span class="kbd-badge">A</span></button>
-      </div>
-
-      <div class="pen-toolbar" aria-label="ペンとえもじの選択">
-        <div class="pen-toolbar-top">
-          <div class="pen-mode-tabs">
-            <button type="button" class="pen-mode-btn active" id="penModeColorBtn" onclick="setPenMode('color')">🖍️ ペン</button>
-            <button type="button" class="pen-mode-btn" id="penModeEmojiBtn" onclick="setPenMode('emoji')"><span class="emoji-font" id="penModeEmojiPreview">💩</span> えもじペン</button>
-          </div>
-          <div class="pen-size-group">
-            <span>おおきさ：</span>
-            <button type="button" class="pen-size-btn" id="penSize_small" onclick="setPenSize('small')">小</button>
-            <button type="button" class="pen-size-btn active" id="penSize_medium" onclick="setPenSize('medium')">中</button>
-            <button type="button" class="pen-size-btn" id="penSize_large" onclick="setPenSize('large')">大</button>
-          </div>
-        </div>
-        <div class="pen-swatches" id="penColorSwatches"></div>
-        <div class="pen-swatches" id="penEmojiSwatches" style="display:none;"></div>
-        <div class="emoji-picker-panel" id="emojiPickerPanel"></div>
-      </div>
-
-      <div class="canvas-box" id="canvasBox">
-        <canvas id="guideCanvas" width="300" height="300"></canvas>
-        <canvas id="drawCanvas" width="300" height="300"></canvas>
-        <div class="eval-overlay" id="evalOverlay" role="status" aria-live="polite">
-          <div class="eval-stamp" id="evalStamp"></div>
-          <div class="eval-title" id="evalTitle"></div>
-          <div class="eval-score" id="evalScore"></div>
-          <p class="eval-hint" id="evalHint"></p>
-          <div class="eval-actions" id="evalActions"></div>
+      <div class="practice-top-bar">
+        <div class="practice-title" id="practiceTitle">ひらがな・清音 1 / 46</div>
+        <div class="audio-and-hint">
+          <button class="btn-audio" onclick="speakCurrent()">🔊 もういちど きく <span class="kbd-badge">Space</span></button>
+          <button class="btn-reveal" id="btnRevealAnswer" onclick="toggleRevealAnswer()" style="display:none;">👀 こたえ（おてほん）を みる <span class="kbd-badge">A</span></button>
         </div>
       </div>
 
-      <div class="check-row">
-        <button class="btn-eval" id="btnEvaluate" onclick="evaluateDrawing()">
-          💮 はんていする <span class="kbd-badge">Enter</span>
-        </button>
-        <button class="btn-check" id="btnCheckCurrent" onclick="toggleCurrentCheck()">
-          <span id="checkIcon">⬜</span> できた！チェック <span class="kbd-badge">C</span>
-        </button>
+      <div class="practice-canvas-col">
+        <div class="canvas-box" id="canvasBox">
+          <canvas id="guideCanvas" width="300" height="300"></canvas>
+          <canvas id="drawCanvas" width="300" height="300"></canvas>
+          <div class="eval-overlay" id="evalOverlay" role="status" aria-live="polite">
+            <div class="eval-stamp" id="evalStamp"></div>
+            <div class="eval-title" id="evalTitle"></div>
+            <div class="eval-score" id="evalScore"></div>
+            <p class="eval-hint" id="evalHint"></p>
+            <div class="eval-actions" id="evalActions"></div>
+          </div>
+        </div>
       </div>
 
-      <div class="bottom-nav">
-        <button class="btn-nav btn-clear" onclick="clearCanvas()">🧹 けす <span class="kbd-badge">D</span></button>
-        <button class="btn-nav btn-prev" id="btnPrev" onclick="prevChar()"><span class="kbd-badge">←</span> まえ</button>
-        <button class="btn-nav btn-next" id="btnNext" onclick="nextChar()">つぎの もじ <span class="kbd-badge">→</span></button>
-      </div>
+      <div class="practice-controls-col">
+        <div class="check-row">
+          <button class="btn-eval" id="btnEvaluate" onclick="evaluateDrawing()">
+            💮 はんていする <span class="kbd-badge">Enter</span>
+          </button>
+          <button class="btn-check" id="btnCheckCurrent" onclick="toggleCurrentCheck()">
+            <span id="checkIcon">⬜</span> できた！チェック <span class="kbd-badge">C</span>
+          </button>
+        </div>
 
-      <div class="shortcut-guide" aria-label="キーボードショートカット一覧">
-        <span><kbd>Space</kbd> おんせい</span>
-        <span><kbd>Enter</kbd> はんてい</span>
-        <span><kbd>A</kbd> こたえ表示</span>
-        <span><kbd>C</kbd> チェック</span>
-        <span><kbd>D</kbd> けす</span>
-        <span><kbd>←</kbd> まえへ</span>
-        <span><kbd>→</kbd> つぎへ</span>
+        <div class="bottom-nav">
+          <button class="btn-nav btn-clear" onclick="clearCanvas()">🧹 けす <span class="kbd-badge">D</span></button>
+          <button class="btn-nav btn-prev" id="btnPrev" onclick="prevChar()"><span class="kbd-badge">←</span> まえ</button>
+          <button class="btn-nav btn-next" id="btnNext" onclick="nextChar()">つぎの もじ <span class="kbd-badge">→</span></button>
+        </div>
+
+        <div class="pen-toolbar" aria-label="ペンとえもじの選択">
+          <div class="pen-toolbar-top">
+            <div class="pen-mode-tabs">
+              <button type="button" class="pen-mode-btn active" id="penModeColorBtn" onclick="setPenMode('color')">🖍️ ペン</button>
+              <button type="button" class="pen-mode-btn" id="penModeEmojiBtn" onclick="setPenMode('emoji')"><span class="emoji-font" id="penModeEmojiPreview">💩</span> えもじペン</button>
+            </div>
+            <div class="pen-size-group">
+              <span>おおきさ：</span>
+              <button type="button" class="pen-size-btn" id="penSize_small" onclick="setPenSize('small')">小</button>
+              <button type="button" class="pen-size-btn active" id="penSize_medium" onclick="setPenSize('medium')">中</button>
+              <button type="button" class="pen-size-btn" id="penSize_large" onclick="setPenSize('large')">大</button>
+            </div>
+          </div>
+          <div class="pen-swatches" id="penColorSwatches"></div>
+          <div class="pen-swatches" id="penEmojiSwatches" style="display:none;"></div>
+          <div class="emoji-picker-panel" id="emojiPickerPanel"></div>
+        </div>
+
+        <div class="practice-settings-bar" aria-label="れんしゅうせってい">
+          <span class="practice-settings-label">⚙️ せってい：</span>
+          <button class="toggle-btn" id="btnShuffleToggle" onclick="toggleShuffle()">じゅんばん</button>
+          <button class="toggle-btn on" id="btnGuideToggle" onclick="toggleGuide()">うすいもじ：あり</button>
+          <button class="toggle-btn on" id="btnEvalToggle" onclick="toggleEvalEnabled()">💮 はんてい：ON</button>
+          <select class="eval-level-select" id="evalLevelSelect" onchange="setEvalLevel(this.value)" aria-label="はんていレベル">
+            <option value="easy">レベル：やさしい</option>
+            <option value="normal" selected>レベル：ふつう</option>
+            <option value="strict">レベル：きびしい</option>
+          </select>
+        </div>
+
+        <div class="shortcut-guide" aria-label="キーボードショートカット一覧">
+          <span><kbd>Space</kbd> おんせい</span>
+          <span><kbd>Enter</kbd> はんてい</span>
+          <span><kbd>A</kbd> こたえ表示</span>
+          <span><kbd>C</kbd> チェック</span>
+          <span><kbd>D</kbd> けす</span>
+          <span><kbd>←</kbd> まえへ</span>
+          <span><kbd>→</kbd> つぎへ</span>
+        </div>
       </div>
     </div>
   </div>
