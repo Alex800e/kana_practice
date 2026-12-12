@@ -6,7 +6,7 @@
 <title>きいて なぞろう！もじれんしゅう＆テスト</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
   :root {
     --primary: #ff7b54;
@@ -1253,7 +1253,8 @@
 
   .result-char {
     font-size: 1.4rem;
-    font-weight: bold;
+    font-weight: 600;
+    font-family: "Klee One", "UD Digi Kyokasho N-B", "UD デジタル 教科書体 N-B", "YuKyokasho", "游教科書体", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
   }
 
   .result-status {
@@ -1370,7 +1371,8 @@
 
   .cell-char {
     font-size: 1.35rem;
-    font-weight: bold;
+    font-weight: 600;
+    font-family: "Klee One", "UD Digi Kyokasho N-B", "UD デジタル 教科書体 N-B", "YuKyokasho", "游教科書体", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
     cursor: pointer;
     padding: 2px 6px;
     border-radius: 6px;
@@ -2453,6 +2455,9 @@ const gCtx = guideCanvas.getContext("2d");
 const drawCanvas = document.getElementById("drawCanvas");
 const dCtx = drawCanvas.getContext("2d");
 
+// お手本・評価用フォント（教科書体：「さ」「き」「ざ」「ぎ」「きゃ」等が離れて表示される書体）
+const KANA_GUIDE_FONT = '"Klee One", "UD Digi Kyokasho N-B", "UD デジタル 教科書体 N-B", "YuKyokasho", "游教科書体", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
+
 function drawGuide() {
   const w = guideCanvas.width;
   const h = guideCanvas.height;
@@ -2478,7 +2483,7 @@ function drawGuide() {
   gCtx.save();
   gCtx.fillStyle = practiceMode === "test" ? "rgba(230, 126, 34, 0.35)" : "#e5e5e5";
   const fontSize = char.length >= 2 ? 155 : 210;
-  gCtx.font = `bold ${fontSize}px "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif`;
+  gCtx.font = `600 ${fontSize}px ${KANA_GUIDE_FONT}`;
   gCtx.textAlign = "center";
   gCtx.textBaseline = "middle";
   gCtx.fillText(char, w / 2, h / 2 + 10);
@@ -3010,7 +3015,7 @@ function evaluateDrawing() {
   refCanvas.height = sh;
   const rCtx = refCanvas.getContext("2d");
   rCtx.fillStyle = "#000";
-  rCtx.font = `bold ${fontSize}px "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif`;
+  rCtx.font = `600 ${fontSize}px ${KANA_GUIDE_FONT}`;
   rCtx.textAlign = "center";
   rCtx.textBaseline = "middle";
   rCtx.fillText(char, cx, cy);
@@ -3025,7 +3030,7 @@ function evaluateDrawing() {
   tCtx.lineJoin = "round";
   tCtx.lineCap = "round";
   tCtx.lineWidth = (lvl.tolStroke + extraEmojiTol) * scale;
-  tCtx.font = `bold ${fontSize}px "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif`;
+  tCtx.font = `600 ${fontSize}px ${KANA_GUIDE_FONT}`;
   tCtx.textAlign = "center";
   tCtx.textBaseline = "middle";
   tCtx.strokeText(char, cx, cy);
@@ -3663,6 +3668,9 @@ renderMenu();
 updateAllProgressUI();
 if (document.fonts && document.fonts.load) {
   document.fonts.load('24px "Noto Color Emoji"').catch(() => {});
+  document.fonts.load('600 210px "Klee One"').then(() => {
+    if (activeList.length > 0) drawGuide();
+  }).catch(() => {});
 }
 </script>
 </body>
