@@ -1654,6 +1654,13 @@
         </div>
         <button type="button" class="toggle-btn on" id="btnGuideToggle" onclick="toggleGuide()">うすいもじ：あり</button>
       </div>
+      <div class="settings-row" id="settingsAutoStrokeRow">
+        <div class="settings-row-label">
+          じどう 書き順エフェクト
+          <span class="settings-row-sub">文字がでたら じどうで 書き順が光ります</span>
+        </div>
+        <button type="button" class="toggle-btn on" id="btnAutoStrokeToggle" onclick="toggleAutoStrokeOrder()">✨ じどう書き順：ON</button>
+      </div>
       <div class="settings-row">
         <div class="settings-row-label">
           じどう はんてい
@@ -2168,8 +2175,10 @@ function startPractice(script, cat, startIdx = 0) {
 
   const shuffleRow = document.getElementById("settingsShuffleRow");
   const guideRow = document.getElementById("settingsGuideRow");
+  const autoStrokeRow = document.getElementById("settingsAutoStrokeRow");
   if (shuffleRow) shuffleRow.style.display = "flex";
   if (guideRow) guideRow.style.display = "flex";
+  if (autoStrokeRow) autoStrokeRow.style.display = "flex";
 
   document.getElementById("btnShuffleToggle").textContent = "じゅんばん";
   document.getElementById("btnShuffleToggle").classList.remove("on");
@@ -2235,8 +2244,10 @@ function runTestWithConfig({ script, cat, countVal }) {
 
   const shuffleRow = document.getElementById("settingsShuffleRow");
   const guideRow = document.getElementById("settingsGuideRow");
+  const autoStrokeRow = document.getElementById("settingsAutoStrokeRow");
   if (shuffleRow) shuffleRow.style.display = "none";
   if (guideRow) guideRow.style.display = "none";
+  if (autoStrokeRow) autoStrokeRow.style.display = "none";
 
   document.getElementById("btnRevealAnswer").style.display = "inline-flex";
   document.getElementById("btnRevealAnswer").innerHTML = '👀 こたえを みる <span class="kbd-badge">A</span>';
@@ -2369,6 +2380,11 @@ function loadCurrentChar(autoSpeak = true) {
   if (autoSpeak) {
     speakText(char);
   }
+
+  // 練習モードで「じどう書き順」がONなら自動で書き順エフェクトを再生
+  if (practiceMode === "practice" && autoStrokeOrder) {
+    scheduleAutoStrokeOrder();
+  }
 }
 
 function updateCheckButtonUI() {
@@ -2449,6 +2465,16 @@ function speakCurrent() {
   speakText(activeList[currentIndex]);
 }
 
+function speakPraise(message) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const uttr = new SpeechSynthesisUtterance(message);
+  uttr.lang = "ja-JP";
+  uttr.rate = 0.95;
+  uttr.pitch = 1.08;
+  window.speechSynthesis.speak(uttr);
+}
+
 // キャンバス描画（ガイド＋手書き）
 const guideCanvas = document.getElementById("guideCanvas");
 const gCtx = guideCanvas.getContext("2d");
@@ -2499,13 +2525,67 @@ function clearCanvas() {
 // =====================================
 // 書き順アニメーション（KanjiVG SVG で光りながら案内）
 // =====================================
+const AUTO_STROKE_STORAGE_KEY = "kana_practice_auto_stroke_v1";
 const strokeSvgCache = {};
+let autoStrokeOrder = true; // デフォルトON
 let strokeAnimToken = 0;
 let strokeAnimRafId = null;
 let strokeAnimTimeoutId = null;
+let autoStrokeDelayTimer = null;
+
+function loadAutoStrokeSettings() {
+  try {
+    const raw = localStorage.getItem(AUTO_STROKE_STORAGE_KEY);
+    if (raw !== null) {
+      autoStrokeOrder = (raw === "true");
+    }
+  } catch (e) {}
+}
+
+function saveAutoStrokeSettings() {
+  try {
+    localStorage.setItem(AUTO_STROKE_STORAGE_KEY, String(autoStrokeOrder));
+  } catch (e) {}
+}
+
+function toggleAutoStrokeOrder() {
+  autoStrokeOrder = !autoStrokeOrder;
+  saveAutoStrokeSettings();
+  updateAutoStrokeUI();
+  if (!autoStrokeOrder) {
+    stopStrokeOrderAnimation();
+  }
+}
+
+function updateAutoStrokeUI() {
+  const btn = document.getElementById("btnAutoStrokeToggle");
+  if (btn) {
+    btn.textContent = autoStrokeOrder ? "✨ じどう書き順：ON" : "✨ じどう書き順：OFF";
+    btn.classList.toggle("on", autoStrokeOrder);
+  }
+}
+
+function scheduleAutoStrokeOrder() {
+  if (autoStrokeDelayTimer) {
+    clearTimeout(autoStrokeDelayTimer);
+    autoStrokeDelayTimer = null;
+  }
+  autoStrokeDelayTimer = setTimeout(() => {
+    autoStrokeDelayTimer = null;
+    const practiceScreen = document.getElementById("screenPractice");
+    if (!practiceScreen || !practiceScreen.classList.contains("active")) return;
+    if (practiceMode === "practice" && autoStrokeOrder && !isDrawing) {
+      playStrokeOrder();
+    }
+  }, 280);
+}
 
 function stopStrokeOrderAnimation() {
   strokeAnimToken++;
+  if (autoStrokeDelayTimer) {
+    clearTimeout(autoStrokeDelayTimer);
+    autoStrokeDelayTimer = null;
+  }
   if (strokeAnimRafId) {
     cancelAnimationFrame(strokeAnimRafId);
     strokeAnimRafId = null;
@@ -3131,6 +3211,7 @@ function showEvalResult(grade, scorePct, coverage, precision, userCount) {
       ${canGoNext ? `<button type="button" class="eval-action-btn primary" onclick="nextFromEval()">${nextLabel}</button>` : ""}
       <button type="button" class="eval-action-btn secondary" onclick="retryFromEval()">もういちど かく</button>
     `;
+    speakPraise("すごく読みやすい！");
   } else if (grade === "maru") {
     stampEl.innerHTML = getMaruSvg();
     titleEl.className = "eval-title maru";
@@ -3149,6 +3230,7 @@ function showEvalResult(grade, scorePct, coverage, precision, userCount) {
       ${canGoNext ? `<button type="button" class="eval-action-btn primary" onclick="nextFromEval()">${nextLabel}</button>` : ""}
       <button type="button" class="eval-action-btn secondary" onclick="retryFromEval()">もういちど かく</button>
     `;
+    speakPraise("上手だね");
   } else {
     stampEl.innerHTML = getRetrySvg();
     titleEl.className = "eval-title retry";
@@ -3170,6 +3252,7 @@ function showEvalResult(grade, scorePct, coverage, precision, userCount) {
       <button type="button" class="eval-action-btn secondary" onclick="fixFromEval()">✏️ なおす</button>
       ${canGoNext ? `<button type="button" class="eval-action-btn skip" onclick="skipFromEval()">⏭️ スキップして次へ</button>` : ""}
     `;
+    speakPraise("もう一回チャレンジしよう");
   }
 
   overlay.classList.add("show");
@@ -3661,8 +3744,10 @@ document.addEventListener("keydown", (e) => {
 loadChecked();
 loadPenSettings();
 loadEvalSettings();
+loadAutoStrokeSettings();
 renderPenToolbar();
 updateEvalUI();
+updateAutoStrokeUI();
 initQrCode();
 renderMenu();
 updateAllProgressUI();
