@@ -78,6 +78,106 @@
     color: var(--primary-dark);
   }
 
+  /* 設定モーダル */
+  .settings-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .settings-modal-backdrop.open {
+    display: flex;
+  }
+
+  .settings-modal {
+    background: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    padding: 18px 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    border: 2px solid var(--border);
+  }
+
+  .settings-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0e6dc;
+  }
+
+  .settings-modal-header h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #444;
+  }
+
+  .settings-close-btn {
+    border: none;
+    background: #f2f2f2;
+    color: #555;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    background: #faf7f2;
+    border-radius: 12px;
+    border: 1px solid #efe4d8;
+  }
+
+  .settings-row-label {
+    font-size: 0.92rem;
+    font-weight: bold;
+    color: #444;
+  }
+
+  .settings-row-sub {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: normal;
+    color: var(--muted);
+  }
+
+  .settings-modal-footer {
+    margin-top: 16px;
+    text-align: right;
+  }
+
+  .settings-done-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 9px 22px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 0 var(--primary-dark);
+  }
+
   .container {
     max-width: 820px;
     margin: 0 auto;
@@ -560,6 +660,63 @@
   .btn-reveal:active {
     transform: translateY(2px);
     box-shadow: 0 1px 0 #d68910;
+  }
+
+  .btn-stroke-order {
+    background: linear-gradient(135deg, #ffb347, #ff7b54);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #d95d39;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn-stroke-order:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #d95d39;
+  }
+
+  .btn-stroke-order.playing {
+    background: linear-gradient(135deg, #ff7b54, #e74c3c);
+  }
+
+  .stroke-order-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .eraser-hint {
+    font-size: 0.82rem;
+    color: #666;
+    background: #fff;
+    border: 1px dashed #d8cdc2;
+    border-radius: 10px;
+    padding: 6px 12px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .auto-eval-badge {
+    font-size: 0.78rem;
+    color: #8a6d3b;
+    background: #fff8e1;
+    border: 1px solid #f5deb3;
+    border-radius: 14px;
+    padding: 4px 10px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
 
   .canvas-box {
@@ -1283,9 +1440,9 @@
     .practice-title {
       font-size: 0.92rem;
     }
-    .btn-audio, .btn-reveal {
-      padding: 7px 13px;
-      font-size: 0.86rem;
+    .btn-audio, .btn-reveal, .btn-stroke-order {
+      padding: 7px 12px;
+      font-size: 0.84rem;
     }
     .canvas-box {
       width: min(calc(100vw - 32px), 420px);
@@ -1375,9 +1532,10 @@
       font-size: 0.88rem;
     }
     #screenPractice .btn-audio,
-    #screenPractice .btn-reveal {
-      padding: 6px 12px;
-      font-size: 0.82rem;
+    #screenPractice .btn-reveal,
+    #screenPractice .btn-stroke-order {
+      padding: 6px 10px;
+      font-size: 0.8rem;
     }
     #screenPractice .practice-controls-col {
       grid-column: 2;
@@ -1466,10 +1624,58 @@
 <header>
   <h1>✏ きいて なぞろう！もじれんしゅう</h1>
   <div class="header-nav">
+    <button class="nav-btn" id="navSettingsBtn" onclick="openSettingsModal()">⚙️ せってい</button>
     <button class="nav-btn active" id="navMenuBtn" onclick="showScreen('menu')">🏠 メニュー</button>
     <button class="nav-btn" id="navTableBtn" onclick="openTableScreen()">📋 チェックひょう</button>
   </div>
 </header>
+
+<!-- 設定モーダル -->
+<div class="settings-modal-backdrop" id="settingsModalBackdrop" onclick="onSettingsBackdropClick(event)">
+  <div class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="settings-modal-header">
+      <h2 id="settingsModalTitle">⚙️ れんしゅう せってい</h2>
+      <button type="button" class="settings-close-btn" onclick="closeSettingsModal()" aria-label="とじる">✕</button>
+    </div>
+    <div class="settings-list">
+      <div class="settings-row" id="settingsShuffleRow">
+        <div class="settings-row-label">
+          もじの じゅんばん
+          <span class="settings-row-sub">あいうえお順か ランダムか えらべます</span>
+        </div>
+        <button type="button" class="toggle-btn" id="btnShuffleToggle" onclick="toggleShuffle()">じゅんばん</button>
+      </div>
+      <div class="settings-row" id="settingsGuideRow">
+        <div class="settings-row-label">
+          うすい おてほんもじ
+          <span class="settings-row-sub">なぞる ガイドの表示を きりかえます</span>
+        </div>
+        <button type="button" class="toggle-btn on" id="btnGuideToggle" onclick="toggleGuide()">うすいもじ：あり</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-label">
+          じどう はんてい
+          <span class="settings-row-sub">書き終わると じどうで 花丸・丸を 判定します</span>
+        </div>
+        <button type="button" class="toggle-btn on" id="btnEvalToggle" onclick="toggleEvalEnabled()">💮 はんてい：ON</button>
+      </div>
+      <div class="settings-row" id="settingsEvalLevelRow">
+        <div class="settings-row-label">
+          はんてい レベル
+          <span class="settings-row-sub">判定の きびしさを ちょうせいします</span>
+        </div>
+        <select class="eval-level-select" id="evalLevelSelect" onchange="setEvalLevel(this.value)" aria-label="はんていレベル">
+          <option value="easy">やさしい</option>
+          <option value="normal" selected>ふつう</option>
+          <option value="strict">きびしい</option>
+        </select>
+      </div>
+    </div>
+    <div class="settings-modal-footer">
+      <button type="button" class="settings-done-btn" onclick="closeSettingsModal()">とじる</button>
+    </div>
+  </div>
+</div>
 
 <div class="container">
 
@@ -1579,8 +1785,9 @@
       <div class="practice-top-bar">
         <div class="practice-title" id="practiceTitle">ひらがな・清音 1 / 46</div>
         <div class="audio-and-hint">
-          <button class="btn-audio" onclick="speakCurrent()">🔊 もういちど きく <span class="kbd-badge">Space</span></button>
-          <button class="btn-reveal" id="btnRevealAnswer" onclick="toggleRevealAnswer()" style="display:none;">👀 こたえ（おてほん）を みる <span class="kbd-badge">A</span></button>
+          <button class="btn-audio" onclick="speakCurrent()">🔊 きく <span class="kbd-badge">Space</span></button>
+          <button class="btn-stroke-order" id="btnStrokeOrder" onclick="playStrokeOrder()">✨ 書き順を見る</button>
+          <button class="btn-reveal" id="btnRevealAnswer" onclick="toggleRevealAnswer()" style="display:none;">👀 こたえを みる <span class="kbd-badge">A</span></button>
         </div>
       </div>
 
@@ -1588,6 +1795,7 @@
         <div class="canvas-box" id="canvasBox">
           <canvas id="guideCanvas" width="300" height="300"></canvas>
           <canvas id="drawCanvas" width="300" height="300"></canvas>
+          <svg id="strokeOrderSvg" class="stroke-order-svg" viewBox="0 0 300 300" aria-hidden="true"></svg>
           <div class="eval-overlay" id="evalOverlay" role="status" aria-live="polite">
             <div class="eval-stamp" id="evalStamp"></div>
             <div class="eval-title" id="evalTitle"></div>
@@ -1600,25 +1808,24 @@
 
       <div class="practice-controls-col">
         <div class="check-row">
-          <button class="btn-eval" id="btnEvaluate" onclick="evaluateDrawing()">
-            💮 はんていする <span class="kbd-badge">Enter</span>
-          </button>
           <button class="btn-check" id="btnCheckCurrent" onclick="toggleCurrentCheck()">
             <span id="checkIcon">⬜</span> できた！チェック <span class="kbd-badge">C</span>
           </button>
+          <span class="auto-eval-badge" id="autoEvalBadge">💮 じどうはんてい ON</span>
         </div>
 
         <div class="bottom-nav">
-          <button class="btn-nav btn-clear" onclick="clearCanvas()">🧹 けす <span class="kbd-badge">D</span></button>
+          <button class="btn-nav btn-clear" onclick="clearCanvas()">🧹 ぜんぶけす <span class="kbd-badge">D</span></button>
           <button class="btn-nav btn-prev" id="btnPrev" onclick="prevChar()"><span class="kbd-badge">←</span> まえ</button>
           <button class="btn-nav btn-next" id="btnNext" onclick="nextChar()">つぎの もじ <span class="kbd-badge">→</span></button>
         </div>
 
-        <div class="pen-toolbar" aria-label="ペンとえもじの選択">
+        <div class="pen-toolbar" aria-label="ペンとえもじと消しゴムの選択">
           <div class="pen-toolbar-top">
             <div class="pen-mode-tabs">
               <button type="button" class="pen-mode-btn active" id="penModeColorBtn" onclick="setPenMode('color')">🖍️ ペン</button>
-              <button type="button" class="pen-mode-btn" id="penModeEmojiBtn" onclick="setPenMode('emoji')"><span class="emoji-font" id="penModeEmojiPreview">💩</span> えもじペン</button>
+              <button type="button" class="pen-mode-btn" id="penModeEmojiBtn" onclick="setPenMode('emoji')"><span class="emoji-font" id="penModeEmojiPreview">💩</span> えもじ</button>
+              <button type="button" class="pen-mode-btn" id="penModeEraserBtn" onclick="setPenMode('eraser')">🧽 けしゴム</button>
             </div>
             <div class="pen-size-group">
               <span>おおきさ：</span>
@@ -1629,27 +1836,16 @@
           </div>
           <div class="pen-swatches" id="penColorSwatches"></div>
           <div class="pen-swatches" id="penEmojiSwatches" style="display:none;"></div>
+          <div class="eraser-hint" id="eraserHint" style="display:none;">🧽 けしたい ところを ゆびで なぞってね</div>
           <div class="emoji-picker-panel" id="emojiPickerPanel"></div>
-        </div>
-
-        <div class="practice-settings-bar" aria-label="れんしゅうせってい">
-          <span class="practice-settings-label">⚙️ せってい：</span>
-          <button class="toggle-btn" id="btnShuffleToggle" onclick="toggleShuffle()">じゅんばん</button>
-          <button class="toggle-btn on" id="btnGuideToggle" onclick="toggleGuide()">うすいもじ：あり</button>
-          <button class="toggle-btn on" id="btnEvalToggle" onclick="toggleEvalEnabled()">💮 はんてい：ON</button>
-          <select class="eval-level-select" id="evalLevelSelect" onchange="setEvalLevel(this.value)" aria-label="はんていレベル">
-            <option value="easy">レベル：やさしい</option>
-            <option value="normal" selected>レベル：ふつう</option>
-            <option value="strict">レベル：きびしい</option>
-          </select>
         </div>
 
         <div class="shortcut-guide" aria-label="キーボードショートカット一覧">
           <span><kbd>Space</kbd> おんせい</span>
-          <span><kbd>Enter</kbd> はんてい</span>
+          <span><kbd>Enter</kbd> いま判定</span>
           <span><kbd>A</kbd> こたえ表示</span>
           <span><kbd>C</kbd> チェック</span>
-          <span><kbd>D</kbd> けす</span>
+          <span><kbd>D</kbd> ぜんぶけす</span>
           <span><kbd>←</kbd> まえへ</span>
           <span><kbd>→</kbd> つぎへ</span>
         </div>
@@ -1874,6 +2070,10 @@ function getAllScriptChars(script) {
 
 // 画面遷移
 function showScreen(name) {
+  if (name !== "practice") {
+    if (typeof cancelAutoEval === "function") cancelAutoEval();
+    if (typeof stopStrokeOrderAnimation === "function") stopStrokeOrderAnimation();
+  }
   document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
   document.getElementById("navMenuBtn").classList.remove("active");
   document.getElementById("navTableBtn").classList.remove("active");
@@ -1964,11 +2164,14 @@ function startPractice(script, cat, startIdx = 0) {
   showGuide = true;
   isAnswerRevealed = true;
 
-  document.getElementById("btnShuffleToggle").style.display = "inline-block";
+  const shuffleRow = document.getElementById("settingsShuffleRow");
+  const guideRow = document.getElementById("settingsGuideRow");
+  if (shuffleRow) shuffleRow.style.display = "flex";
+  if (guideRow) guideRow.style.display = "flex";
+
   document.getElementById("btnShuffleToggle").textContent = "じゅんばん";
   document.getElementById("btnShuffleToggle").classList.remove("on");
 
-  document.getElementById("btnGuideToggle").style.display = "inline-block";
   document.getElementById("btnGuideToggle").textContent = "うすいもじ：あり";
   document.getElementById("btnGuideToggle").classList.add("on");
 
@@ -2028,10 +2231,13 @@ function runTestWithConfig({ script, cat, countVal }) {
   showGuide = false;
   isAnswerRevealed = false;
 
-  document.getElementById("btnShuffleToggle").style.display = "none";
-  document.getElementById("btnGuideToggle").style.display = "none";
+  const shuffleRow = document.getElementById("settingsShuffleRow");
+  const guideRow = document.getElementById("settingsGuideRow");
+  if (shuffleRow) shuffleRow.style.display = "none";
+  if (guideRow) guideRow.style.display = "none";
+
   document.getElementById("btnRevealAnswer").style.display = "inline-flex";
-  document.getElementById("btnRevealAnswer").innerHTML = '👀 こたえ（おてほん）を みる <span class="kbd-badge">A</span>';
+  document.getElementById("btnRevealAnswer").innerHTML = '👀 こたえを みる <span class="kbd-badge">A</span>';
 
   showScreen("practice");
   loadCurrentChar(true);
@@ -2074,12 +2280,46 @@ function toggleRevealAnswer() {
   if (isAnswerRevealed) {
     btn.innerHTML = '🙈 こたえを かくす <span class="kbd-badge">A</span>';
   } else {
-    btn.innerHTML = '👀 こたえ（おてほん）を みる <span class="kbd-badge">A</span>';
+    btn.innerHTML = '👀 こたえを みる <span class="kbd-badge">A</span>';
+    stopStrokeOrderAnimation();
   }
+  updateStrokeOrderButtonUI();
   drawGuide();
 }
 
+function updateStrokeOrderButtonUI() {
+  const btn = document.getElementById("btnStrokeOrder");
+  if (!btn) return;
+  const canShow = (practiceMode === "practice") || (practiceMode === "test" && isAnswerRevealed);
+  btn.style.display = canShow ? "inline-flex" : "none";
+}
+
+function openSettingsModal() {
+  const backdrop = document.getElementById("settingsModalBackdrop");
+  if (backdrop) backdrop.classList.add("open");
+}
+
+function closeSettingsModal() {
+  const backdrop = document.getElementById("settingsModalBackdrop");
+  if (backdrop) backdrop.classList.remove("open");
+}
+
+function onSettingsBackdropClick(e) {
+  if (e.target && e.target.id === "settingsModalBackdrop") {
+    closeSettingsModal();
+  }
+}
+
 function loadCurrentChar(autoSpeak = true) {
+  stopStrokeOrderAnimation();
+  cancelAutoEval();
+
+  // 消しゴムモードのまま次の文字に進んだら直前のペン／絵文字モードに自動復帰
+  if (penMode === "eraser") {
+    penMode = lastDrawMode || "color";
+    renderPenToolbar();
+  }
+
   const char = activeList[currentIndex];
   const scriptLabel = currentScript === "hiragana" ? "ひらがな" : "カタカナ";
   if (practiceMode === "practice") {
@@ -2088,7 +2328,7 @@ function loadCurrentChar(autoSpeak = true) {
     document.getElementById("btnNext").innerHTML = 'つぎの もじ <span class="kbd-badge">→</span>';
   } else {
     isAnswerRevealed = false;
-    document.getElementById("btnRevealAnswer").innerHTML = '👀 こたえ（おてほん）を みる <span class="kbd-badge">A</span>';
+    document.getElementById("btnRevealAnswer").innerHTML = '👀 こたえを みる <span class="kbd-badge">A</span>';
     document.getElementById("practiceTitle").textContent = `🎲 ${scriptLabel}テスト  だい ${currentIndex + 1} もん / ${activeList.length}`;
     document.getElementById("btnNext").innerHTML = currentIndex === activeList.length - 1
       ? 'けっかを みる <span class="kbd-badge">→</span>'
@@ -2099,14 +2339,17 @@ function loadCurrentChar(autoSpeak = true) {
   const box = document.getElementById("canvasBox");
   const gCanvas = document.getElementById("guideCanvas");
   const dCanvas = document.getElementById("drawCanvas");
+  const sSvg = document.getElementById("strokeOrderSvg");
   if (char.length >= 2) {
     box.classList.add("wide");
     gCanvas.width = 340;
     dCanvas.width = 340;
+    if (sSvg) sSvg.setAttribute("viewBox", "0 0 340 300");
   } else {
     box.classList.remove("wide");
     gCanvas.width = 300;
     dCanvas.width = 300;
+    if (sSvg) sSvg.setAttribute("viewBox", "0 0 300 300");
   }
 
   document.getElementById("btnPrev").disabled = (currentIndex === 0);
@@ -2116,6 +2359,7 @@ function loadCurrentChar(autoSpeak = true) {
     document.getElementById("btnNext").disabled = false;
   }
 
+  updateStrokeOrderButtonUI();
   updateCheckButtonUI();
   clearCanvas();
   drawGuide();
@@ -2242,8 +2486,239 @@ function drawGuide() {
 }
 
 function clearCanvas() {
+  cancelAutoEval();
   dCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
   hideEvalOverlay();
+}
+
+// =====================================
+// 書き順アニメーション（KanjiVG SVG で光りながら案内）
+// =====================================
+const strokeSvgCache = {};
+let strokeAnimToken = 0;
+let strokeAnimRafId = null;
+let strokeAnimTimeoutId = null;
+
+function stopStrokeOrderAnimation() {
+  strokeAnimToken++;
+  if (strokeAnimRafId) {
+    cancelAnimationFrame(strokeAnimRafId);
+    strokeAnimRafId = null;
+  }
+  if (strokeAnimTimeoutId) {
+    clearTimeout(strokeAnimTimeoutId);
+    strokeAnimTimeoutId = null;
+  }
+  const svg = document.getElementById("strokeOrderSvg");
+  if (svg) svg.innerHTML = "";
+  const btn = document.getElementById("btnStrokeOrder");
+  if (btn) {
+    btn.classList.remove("playing");
+    btn.textContent = "✨ 書き順を見る";
+  }
+}
+
+async function fetchKanjiVgPaths(singleChar) {
+  if (strokeSvgCache[singleChar]) return strokeSvgCache[singleChar];
+  const hex = singleChar.codePointAt(0).toString(16).padStart(5, "0");
+  const url = `https://cdn.jsdelivr.net/gh/KanjiVG/kanjivg@master/kanji/${hex}.svg`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("SVG fetch failed");
+  const text = await res.text();
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(text, "image/svg+xml");
+  const paths = [...doc.querySelectorAll("path[d]")].map(p => p.getAttribute("d")).filter(Boolean);
+  strokeSvgCache[singleChar] = paths;
+  return paths;
+}
+
+async function playStrokeOrder() {
+  const char = activeList[currentIndex];
+  if (!char) return;
+
+  stopStrokeOrderAnimation();
+  const myToken = strokeAnimToken;
+  const btn = document.getElementById("btnStrokeOrder");
+  const svg = document.getElementById("strokeOrderSvg");
+  if (!svg) return;
+
+  if (btn) {
+    btn.classList.add("playing");
+    btn.textContent = "✨ 再生中…";
+  }
+
+  try {
+    const chars = [...char];
+    const strokeItems = [];
+
+    if (chars.length === 1) {
+      const paths = await fetchKanjiVgPaths(chars[0]);
+      if (myToken !== strokeAnimToken) return;
+      paths.forEach(d => {
+        strokeItems.push({ d, transform: "translate(44, 50) scale(1.945)" });
+      });
+    } else {
+      // 拗音（2文字）
+      const [p1, p2] = await Promise.all([
+        fetchKanjiVgPaths(chars[0]),
+        fetchKanjiVgPaths(chars[1])
+      ]);
+      if (myToken !== strokeAnimToken) return;
+      p1.forEach(d => {
+        strokeItems.push({ d, transform: "translate(18, 82) scale(1.394)" });
+      });
+      p2.forEach(d => {
+        strokeItems.push({ d, transform: "translate(174, 102) scale(1.211)" });
+      });
+    }
+
+    if (strokeItems.length === 0) {
+      stopStrokeOrderAnimation();
+      return;
+    }
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    svg.innerHTML = `
+      <defs>
+        <filter id="strokeGlowFilter" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="3.5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+    `;
+
+    // 1画ずつ順番に光らせながらアニメーション
+    for (let idx = 0; idx < strokeItems.length; idx++) {
+      if (myToken !== strokeAnimToken) return;
+
+      const item = strokeItems[idx];
+      const g = document.createElementNS(SVG_NS, "g");
+      g.setAttribute("transform", item.transform);
+      svg.appendChild(g);
+
+      // 外側の光るハロー線
+      const glowPath = document.createElementNS(SVG_NS, "path");
+      glowPath.setAttribute("d", item.d);
+      glowPath.setAttribute("fill", "none");
+      glowPath.setAttribute("stroke", "#ffae00");
+      glowPath.setAttribute("stroke-width", "10");
+      glowPath.setAttribute("stroke-linecap", "round");
+      glowPath.setAttribute("stroke-linejoin", "round");
+      glowPath.setAttribute("opacity", "0.45");
+      glowPath.setAttribute("filter", "url(#strokeGlowFilter)");
+      g.appendChild(glowPath);
+
+      // 中心の明るい線
+      const corePath = document.createElementNS(SVG_NS, "path");
+      corePath.setAttribute("d", item.d);
+      corePath.setAttribute("fill", "none");
+      corePath.setAttribute("stroke", "#ff5e3a");
+      corePath.setAttribute("stroke-width", "5");
+      corePath.setAttribute("stroke-linecap", "round");
+      corePath.setAttribute("stroke-linejoin", "round");
+      corePath.setAttribute("filter", "url(#strokeGlowFilter)");
+      g.appendChild(corePath);
+
+      const totalLen = corePath.getTotalLength();
+      glowPath.style.strokeDasharray = `${totalLen}`;
+      glowPath.style.strokeDashoffset = `${totalLen}`;
+      corePath.style.strokeDasharray = `${totalLen}`;
+      corePath.style.strokeDashoffset = `${totalLen}`;
+
+      // 書き始めの画数番号バッジ
+      const startPt = corePath.getPointAtLength(0);
+      const badgeCircle = document.createElementNS(SVG_NS, "circle");
+      badgeCircle.setAttribute("cx", startPt.x);
+      badgeCircle.setAttribute("cy", startPt.y);
+      badgeCircle.setAttribute("r", "6.5");
+      badgeCircle.setAttribute("fill", "#ff5e3a");
+      badgeCircle.setAttribute("stroke", "#ffffff");
+      badgeCircle.setAttribute("stroke-width", "1.5");
+      g.appendChild(badgeCircle);
+
+      const badgeText = document.createElementNS(SVG_NS, "text");
+      badgeText.setAttribute("x", startPt.x);
+      badgeText.setAttribute("y", startPt.y + 0.5);
+      badgeText.setAttribute("text-anchor", "middle");
+      badgeText.setAttribute("dominant-baseline", "central");
+      badgeText.setAttribute("fill", "#ffffff");
+      badgeText.setAttribute("font-size", "8");
+      badgeText.setAttribute("font-weight", "bold");
+      badgeText.textContent = String(idx + 1);
+      g.appendChild(badgeText);
+
+      // 光る先端ドット
+      const spark = document.createElementNS(SVG_NS, "circle");
+      spark.setAttribute("r", "6");
+      spark.setAttribute("fill", "#fff9c4");
+      spark.setAttribute("stroke", "#ff9500");
+      spark.setAttribute("stroke-width", "2.5");
+      spark.setAttribute("filter", "url(#strokeGlowFilter)");
+      g.appendChild(spark);
+
+      const duration = Math.max(360, Math.min(1050, totalLen * 8.5));
+
+      await new Promise(resolve => {
+        const startTime = performance.now();
+        function step(now) {
+          if (myToken !== strokeAnimToken) {
+            resolve();
+            return;
+          }
+          const rawT = Math.min(1, (now - startTime) / duration);
+          // 滑らかなイージング
+          const t = rawT < 0.5 ? 2 * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
+          const curLen = totalLen * t;
+          glowPath.style.strokeDashoffset = `${totalLen - curLen}`;
+          corePath.style.strokeDashoffset = `${totalLen - curLen}`;
+          const pt = corePath.getPointAtLength(curLen);
+          spark.setAttribute("cx", pt.x);
+          spark.setAttribute("cy", pt.y);
+
+          if (rawT < 1) {
+            strokeAnimRafId = requestAnimationFrame(step);
+          } else {
+            spark.remove();
+            glowPath.setAttribute("opacity", "0.22");
+            corePath.setAttribute("opacity", "0.65");
+            resolve();
+          }
+        }
+        strokeAnimRafId = requestAnimationFrame(step);
+      });
+
+      if (myToken !== strokeAnimToken) return;
+
+      // 次の画までの短い間
+      await new Promise(resolve => {
+        strokeAnimTimeoutId = setTimeout(resolve, 220);
+      });
+    }
+
+    if (myToken !== strokeAnimToken) return;
+
+    // 全部書き終わったら少し見せてから消す
+    strokeAnimTimeoutId = setTimeout(() => {
+      if (myToken === strokeAnimToken) {
+        stopStrokeOrderAnimation();
+      }
+    }, 1100);
+  } catch (err) {
+    if (myToken === strokeAnimToken) {
+      stopStrokeOrderAnimation();
+      if (btn) {
+        btn.textContent = "オフラインでは表示不可";
+        setTimeout(() => {
+          if (btn && !btn.classList.contains("playing")) {
+            btn.textContent = "✨ 書き順を見る";
+          }
+        }, 2000);
+      }
+    }
+  }
 }
 
 // =====================================
@@ -2367,8 +2842,44 @@ const EVAL_LEVELS = {
   }
 };
 
-let evalEnabled = true; // デフォルトON
+let evalEnabled = true; // デフォルトON（自動判定）
 let evalLevel = "normal";
+let autoEvalTimer = null;
+
+function cancelAutoEval() {
+  if (autoEvalTimer) {
+    clearTimeout(autoEvalTimer);
+    autoEvalTimer = null;
+  }
+}
+
+function scheduleAutoEval() {
+  cancelAutoEval();
+  if (!evalEnabled) return;
+  const practiceScreen = document.getElementById("screenPractice");
+  if (!practiceScreen || !practiceScreen.classList.contains("active")) return;
+
+  autoEvalTimer = setTimeout(() => {
+    autoEvalTimer = null;
+    if (!evalEnabled || isDrawing) return;
+    // 何か描かれている場合のみ自動判定を実行
+    if (hasCanvasInk()) {
+      evaluateDrawing();
+    }
+  }, 1350);
+}
+
+function hasCanvasInk() {
+  const data = dCtx.getImageData(0, 0, drawCanvas.width, drawCanvas.height).data;
+  let count = 0;
+  for (let i = 3; i < data.length; i += 16) {
+    if (data[i] > 30) {
+      count++;
+      if (count >= 8) return true;
+    }
+  }
+  return false;
+}
 
 function loadEvalSettings() {
   try {
@@ -2409,7 +2920,8 @@ function setEvalLevel(level) {
 function updateEvalUI() {
   const toggleBtn = document.getElementById("btnEvalToggle");
   const levelSel = document.getElementById("evalLevelSelect");
-  const evalBtn = document.getElementById("btnEvaluate");
+  const levelRow = document.getElementById("settingsEvalLevelRow");
+  const badge = document.getElementById("autoEvalBadge");
 
   if (toggleBtn) {
     toggleBtn.textContent = evalEnabled ? "💮 はんてい：ON" : "💮 はんてい：OFF";
@@ -2417,10 +2929,17 @@ function updateEvalUI() {
   }
   if (levelSel) {
     levelSel.value = evalLevel;
-    levelSel.style.display = evalEnabled ? "inline-block" : "none";
   }
-  if (evalBtn) {
-    evalBtn.style.display = evalEnabled ? "inline-flex" : "none";
+  if (levelRow) {
+    levelRow.style.display = evalEnabled ? "flex" : "none";
+  }
+  if (badge) {
+    if (evalEnabled) {
+      badge.style.display = "inline-flex";
+      badge.textContent = `💮 じどうはんてい ON（${EVAL_LEVELS[evalLevel].label}）`;
+    } else {
+      badge.style.display = "none";
+    }
   }
 }
 
@@ -2643,11 +3162,16 @@ function showEvalResult(grade, scorePct, coverage, precision, userCount) {
 
     actionsEl.innerHTML = `
       <button type="button" class="eval-action-btn retry" onclick="retryFromEval()">🔄 もう一度</button>
+      <button type="button" class="eval-action-btn secondary" onclick="fixFromEval()">✏️ なおす</button>
       ${canGoNext ? `<button type="button" class="eval-action-btn skip" onclick="skipFromEval()">⏭️ スキップして次へ</button>` : ""}
     `;
   }
 
   overlay.classList.add("show");
+}
+
+function fixFromEval() {
+  hideEvalOverlay();
 }
 
 function retryFromEval() {
@@ -2700,12 +3224,13 @@ const MORE_EMOJI_GROUPS = [
 ];
 
 const PEN_SIZES = {
-  small:  { lineWidth: 7,  emojiSize: 18, emojiSpacing: 16 },
-  medium: { lineWidth: 11, emojiSize: 24, emojiSpacing: 21 },
-  large:  { lineWidth: 16, emojiSize: 32, emojiSpacing: 27 }
+  small:  { lineWidth: 7,  emojiSize: 18, emojiSpacing: 16, eraserWidth: 18 },
+  medium: { lineWidth: 11, emojiSize: 24, emojiSpacing: 21, eraserWidth: 28 },
+  large:  { lineWidth: 16, emojiSize: 32, emojiSpacing: 27, eraserWidth: 42 }
 };
 
-let penMode = "color"; // "color" or "emoji"
+let penMode = "color"; // "color", "emoji", or "eraser"
+let lastDrawMode = "color"; // 消しゴムから戻るときの直前モード
 let penColor = "#2c3e50";
 let penEmoji = "💩";
 let penSize = "medium";
@@ -2717,7 +3242,10 @@ function loadPenSettings() {
     const raw = localStorage.getItem(PEN_STORAGE_KEY);
     if (raw) {
       const data = JSON.parse(raw);
-      if (data.penMode === "color" || data.penMode === "emoji") penMode = data.penMode;
+      if (data.penMode === "color" || data.penMode === "emoji") {
+        penMode = data.penMode;
+        lastDrawMode = data.penMode;
+      }
       if (typeof data.penColor === "string") penColor = data.penColor;
       if (typeof data.penEmoji === "string" && data.penEmoji) penEmoji = data.penEmoji;
       if (PEN_SIZES[data.penSize]) penSize = data.penSize;
@@ -2728,7 +3256,7 @@ function loadPenSettings() {
 function savePenSettings() {
   try {
     localStorage.setItem(PEN_STORAGE_KEY, JSON.stringify({
-      penMode,
+      penMode: penMode === "eraser" ? lastDrawMode : penMode,
       penColor,
       penEmoji,
       penSize
@@ -2738,7 +3266,10 @@ function savePenSettings() {
 
 function setPenMode(mode) {
   penMode = mode;
-  if (mode === "color") {
+  if (mode === "color" || mode === "emoji") {
+    lastDrawMode = mode;
+  }
+  if (mode !== "emoji") {
     isMoreEmojisOpen = false;
   }
   savePenSettings();
@@ -2748,6 +3279,7 @@ function setPenMode(mode) {
 function selectPenColor(color) {
   penColor = color;
   penMode = "color";
+  lastDrawMode = "color";
   savePenSettings();
   renderPenToolbar();
 }
@@ -2755,6 +3287,7 @@ function selectPenColor(color) {
 function selectPenEmoji(emoji) {
   penEmoji = emoji;
   penMode = "emoji";
+  lastDrawMode = "emoji";
   savePenSettings();
   renderPenToolbar();
 }
@@ -2774,16 +3307,21 @@ function toggleMoreEmojis() {
 function renderPenToolbar() {
   const colorBtn = document.getElementById("penModeColorBtn");
   const emojiBtn = document.getElementById("penModeEmojiBtn");
+  const eraserBtn = document.getElementById("penModeEraserBtn");
   const emojiPreview = document.getElementById("penModeEmojiPreview");
   const colorSwatches = document.getElementById("penColorSwatches");
   const emojiSwatches = document.getElementById("penEmojiSwatches");
+  const eraserHint = document.getElementById("eraserHint");
   const morePanel = document.getElementById("emojiPickerPanel");
 
   if (!colorBtn || !emojiBtn) return;
 
   colorBtn.classList.toggle("active", penMode === "color");
   emojiBtn.classList.toggle("active", penMode === "emoji");
+  if (eraserBtn) eraserBtn.classList.toggle("active", penMode === "eraser");
   if (emojiPreview) emojiPreview.textContent = penEmoji;
+  if (eraserHint) eraserHint.style.display = penMode === "eraser" ? "block" : "none";
+  if (drawCanvas) drawCanvas.style.cursor = penMode === "eraser" ? "cell" : "crosshair";
 
   ["small", "medium", "large"].forEach(sz => {
     const el = document.getElementById("penSize_" + sz);
@@ -2898,6 +3436,8 @@ function stampEmoji(x, y) {
 
 function startDraw(e) {
   e.preventDefault();
+  cancelAutoEval();
+  stopStrokeOrderAnimation();
   isDrawing = true;
   const pos = getPos(e);
   lastX = pos.x;
@@ -2905,10 +3445,18 @@ function startDraw(e) {
   lastStampX = pos.x;
   lastStampY = pos.y;
 
-  if (penMode === "emoji") {
+  const cfg = PEN_SIZES[penSize] || PEN_SIZES.medium;
+
+  if (penMode === "eraser") {
+    dCtx.save();
+    dCtx.globalCompositeOperation = "destination-out";
+    dCtx.beginPath();
+    dCtx.arc(pos.x, pos.y, cfg.eraserWidth / 2, 0, Math.PI * 2);
+    dCtx.fill();
+    dCtx.restore();
+  } else if (penMode === "emoji") {
     stampEmoji(pos.x, pos.y);
   } else {
-    const cfg = PEN_SIZES[penSize] || PEN_SIZES.medium;
     dCtx.fillStyle = getCurrentStrokeColor();
     dCtx.beginPath();
     dCtx.arc(pos.x, pos.y, cfg.lineWidth / 2, 0, Math.PI * 2);
@@ -2922,7 +3470,18 @@ function moveDraw(e) {
   const pos = getPos(e);
   const cfg = PEN_SIZES[penSize] || PEN_SIZES.medium;
 
-  if (penMode === "emoji") {
+  if (penMode === "eraser") {
+    dCtx.save();
+    dCtx.globalCompositeOperation = "destination-out";
+    dCtx.lineWidth = cfg.eraserWidth;
+    dCtx.lineCap = "round";
+    dCtx.lineJoin = "round";
+    dCtx.beginPath();
+    dCtx.moveTo(lastX, lastY);
+    dCtx.lineTo(pos.x, pos.y);
+    dCtx.stroke();
+    dCtx.restore();
+  } else if (penMode === "emoji") {
     const spacing = cfg.emojiSpacing;
     let dx = pos.x - lastStampX;
     let dy = pos.y - lastStampY;
@@ -2953,7 +3512,11 @@ function moveDraw(e) {
 }
 
 function endDraw() {
+  if (!isDrawing) return;
   isDrawing = false;
+  if (penMode !== "eraser") {
+    scheduleAutoEval();
+  }
 }
 
 drawCanvas.addEventListener("mousedown", startDraw);
@@ -3039,6 +3602,10 @@ function onTableCheck(char) {
 
 // キーボードショートカット（練習・テスト画面がアクティブな時）
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeSettingsModal();
+    return;
+  }
   const practiceScreen = document.getElementById("screenPractice");
   if (!practiceScreen || !practiceScreen.classList.contains("active")) return;
 
