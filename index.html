@@ -2301,7 +2301,6 @@ function toggleShuffle() {
   isShuffled = !isShuffled;
   const btn = document.getElementById("btnShuffleToggle");
   if (isShuffled) {
-    // 未購入時は無料エリア（あ〜こ）のみシャッフルし、有料文字が混ざらないようにする
     const pool = Billing.isUnlocked()
       ? baseList
       : baseList.filter(c => Billing.isCharAccessible(currentScript, currentCat, c));
@@ -2414,7 +2413,6 @@ function loadCurrentChar(autoSpeak = true) {
     document.getElementById("practiceTitle").textContent = `🎲 ${scriptLabel}テスト  だい ${currentIndex + 1} もん / ${activeList.length}`;
   }
 
-  // 拗音（2文字）の場合はキャンバスを少し広くする
   const box = document.getElementById("canvasBox");
   const gCanvas = document.getElementById("guideCanvas");
   const dCanvas = document.getElementById("drawCanvas");
@@ -2632,10 +2630,8 @@ const gCtx = guideCanvas.getContext("2d");
 const drawCanvas = document.getElementById("drawCanvas");
 const dCtx = drawCanvas.getContext("2d");
 
-// お手本・評価用フォント（教科書体：「さ」「き」「ざ」「ぎ」「きゃ」等が離れて表示される書体）
 const KANA_GUIDE_FONT = '"Klee One", "UD Digi Kyokasho N-B", "UD デジタル 教科書体 N-B", "YuKyokasho", "游教科書体", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
 
-// お手本文字の大きさ設定（枠からはみ出ないよう自動調整付き）
 const GUIDE_SIZE_STORAGE_KEY = "kana_practice_guide_size_v1";
 const GUIDE_SIZES = {
   small:  { single: 210, double: 148 },
@@ -3859,7 +3855,6 @@ Billing.onUnlock(() => {
     updateNextButtonUI();
     const overlay = document.getElementById("evalOverlay");
     if (overlay && overlay.classList.contains("show")) {
-      // 評価オーバーレイ表示中ならロック表記を解除
       overlay.querySelectorAll(".eval-action-btn").forEach(b => {
         b.innerHTML = b.innerHTML.replace("🔒 ", "");
       });
