@@ -37,6 +37,17 @@
     line-height: 1.5;
   }
 
+  ruby {
+    ruby-align: center;
+  }
+
+  rt {
+    font-size: 0.58em;
+    font-weight: normal;
+    line-height: 1;
+    opacity: 0.92;
+  }
+
   header {
     background: linear-gradient(135deg, #ff9a76, #ff7b54);
     color: white;
@@ -1643,35 +1654,46 @@
       <div class="settings-row" id="settingsShuffleRow">
         <div class="settings-row-label">
           もじの じゅんばん
-          <span class="settings-row-sub">あいうえお順か ランダムか えらべます</span>
+          <span class="settings-row-sub">あいうえお<ruby>順<rt>じゅん</rt></ruby>か ランダムか えらべます</span>
         </div>
         <button type="button" class="toggle-btn" id="btnShuffleToggle" onclick="toggleShuffle()">じゅんばん</button>
       </div>
       <div class="settings-row" id="settingsGuideRow">
         <div class="settings-row-label">
           うすい おてほんもじ
-          <span class="settings-row-sub">なぞる ガイドの表示を きりかえます</span>
+          <span class="settings-row-sub">なぞる ガイドの<ruby>表示<rt>ひょうじ</rt></ruby>を きりかえます</span>
         </div>
         <button type="button" class="toggle-btn on" id="btnGuideToggle" onclick="toggleGuide()">うすいもじ：あり</button>
       </div>
+      <div class="settings-row" id="settingsGuideSizeRow">
+        <div class="settings-row-label">
+          おてほんの おおきさ
+          <span class="settings-row-sub">おてほん<ruby>文字<rt>もじ</rt></ruby>の おおきさを えらべます</span>
+        </div>
+        <select class="eval-level-select" id="guideSizeSelect" onchange="setGuideSize(this.value)" aria-label="おてほんのおおきさ">
+          <option value="small">ちいさい</option>
+          <option value="medium" selected>ふつう（おおきめ）</option>
+          <option value="large">とても おおきい</option>
+        </select>
+      </div>
       <div class="settings-row" id="settingsAutoStrokeRow">
         <div class="settings-row-label">
-          じどう 書き順エフェクト
-          <span class="settings-row-sub">文字がでたら じどうで 書き順が光ります</span>
+          じどう <ruby>書<rt>か</rt></ruby>き<ruby>順<rt>じゅん</rt></ruby>エフェクト
+          <span class="settings-row-sub"><ruby>文字<rt>もじ</rt></ruby>がでたら じどうで <ruby>書<rt>か</rt></ruby>き<ruby>順<rt>じゅん</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>ります</span>
         </div>
-        <button type="button" class="toggle-btn on" id="btnAutoStrokeToggle" onclick="toggleAutoStrokeOrder()">✨ じどう書き順：ON</button>
+        <button type="button" class="toggle-btn on" id="btnAutoStrokeToggle" onclick="toggleAutoStrokeOrder()">✨ じどう<ruby>書<rt>か</rt></ruby>き<ruby>順<rt>じゅん</rt></ruby>：ON</button>
       </div>
       <div class="settings-row">
         <div class="settings-row-label">
           じどう はんてい
-          <span class="settings-row-sub">書き終わると じどうで 花丸・丸を 判定します</span>
+          <span class="settings-row-sub"><ruby>書<rt>か</rt></ruby>き<ruby>終<rt>お</rt></ruby>わると じどうで <ruby>花丸<rt>はなまる</rt></ruby>・<ruby>丸<rt>まる</rt></ruby>を <ruby>判定<rt>はんてい</rt></ruby>します</span>
         </div>
         <button type="button" class="toggle-btn on" id="btnEvalToggle" onclick="toggleEvalEnabled()">💮 はんてい：ON</button>
       </div>
       <div class="settings-row" id="settingsEvalLevelRow">
         <div class="settings-row-label">
           はんてい レベル
-          <span class="settings-row-sub">判定の きびしさを ちょうせいします</span>
+          <span class="settings-row-sub"><ruby>判定<rt>はんてい</rt></ruby>の きびしさを ちょうせいします</span>
         </div>
         <select class="eval-level-select" id="evalLevelSelect" onchange="setEvalLevel(this.value)" aria-label="はんていレベル">
           <option value="easy">やさしい</option>
@@ -1693,7 +1715,7 @@
     <div class="progress-banner">
       <div class="progress-info">
         <div class="progress-label">
-          <span>全体の達成チェック</span>
+          <span><ruby>全体<rt>ぜんたい</rt></ruby>の<ruby>達成<rt>たっせい</rt></ruby>チェック</span>
           <span id="totalProgressText">0 / 208 もじ (0%)</span>
         </div>
         <div class="progress-bar-bg">
@@ -1703,10 +1725,10 @@
       <button class="btn-table-jump" onclick="openTableScreen()">📋 チェックひょうへ とぶ</button>
     </div>
 
-    <h2 class="section-title">ひらがな なぞり書き れんしゅう</h2>
+    <h2 class="section-title">ひらがな なぞり<ruby>書<rt>が</rt></ruby>き れんしゅう</h2>
     <div class="menu-grid" id="hiraganaMenuGrid"></div>
 
-    <h2 class="section-title katakana">カタカナ なぞり書き れんしゅう</h2>
+    <h2 class="section-title katakana">カタカナ なぞり<ruby>書<rt>が</rt></ruby>き れんしゅう</h2>
     <div class="menu-grid" id="katakanaMenuGrid"></div>
 
     <h2 class="section-title test">テスト ランダム もじテスト（きいて かこう！）</h2>
@@ -1719,10 +1741,10 @@
             <span>はんい：</span>
             <select id="hiraTestCat">
               <option value="all">ぜんぶ（104もじ）</option>
-              <option value="seion">清音（46もじ）</option>
-              <option value="dakuon">濁音（20もじ）</option>
-              <option value="handakuon">半濁音（5もじ）</option>
-              <option value="youon">拗音（33おん）</option>
+              <option value="seion">清音（せいおん・46もじ）</option>
+              <option value="dakuon">濁音（だくおん・20もじ）</option>
+              <option value="handakuon">半濁音（はんだくおん・5もじ）</option>
+              <option value="youon">拗音（ようおん・33おん）</option>
               <option value="unchecked">まだ チェックしていないもじ</option>
             </select>
           </div>
@@ -1747,10 +1769,10 @@
             <span>はんい：</span>
             <select id="kataTestCat">
               <option value="all">ぜんぶ（104もじ）</option>
-              <option value="seion">清音（46もじ）</option>
-              <option value="dakuon">濁音（20もじ）</option>
-              <option value="handakuon">半濁音（5もじ）</option>
-              <option value="youon">拗音（33おん）</option>
+              <option value="seion">清音（せいおん・46もじ）</option>
+              <option value="dakuon">濁音（だくおん・20もじ）</option>
+              <option value="handakuon">半濁音（はんだくおん・5もじ）</option>
+              <option value="youon">拗音（ようおん・33おん）</option>
               <option value="unchecked">まだ チェックしていないもじ</option>
             </select>
           </div>
@@ -1778,11 +1800,11 @@
         <p>カメラで よみとると、スマホや タブレットでも そのまま れんしゅうできます。</p>
         <div class="qr-url-row">
           <input type="text" class="qr-url-input" id="qrUrlInput" placeholder="https://example.com/kana_practice_v4.html" aria-label="QRコードにするURL">
-          <button type="button" class="qr-btn" onclick="applyCustomQrUrl()">更新</button>
-          <button type="button" class="qr-btn sub" onclick="resetQrUrl()">現在のURL</button>
+          <button type="button" class="qr-btn" onclick="applyCustomQrUrl()"><ruby>更新<rt>こうしん</rt></ruby></button>
+          <button type="button" class="qr-btn sub" onclick="resetQrUrl()"><ruby>現在<rt>げんざい</rt></ruby>のURL</button>
         </div>
         <div class="qr-note" id="qrLocalNote">
-          ※ いまはローカルファイル（または localhost）で開いています。スマホから開くには、公開URLや同じWi-Fi内のPCのIPアドレス（例：http://192.168.x.x:8080/kana_practice_v4.html）を入力して「更新」を押してください。
+          ※ いまはローカルファイル（または localhost）で<ruby>開<rt>ひら</rt></ruby>いています。スマホから<ruby>開<rt>ひら</rt></ruby>くには、<ruby>公開<rt>こうかい</rt></ruby>URLや<ruby>同<rt>おな</rt></ruby>じWi-Fi<ruby>内<rt>ない</rt></ruby>のPCのIPアドレス（<ruby>例<rt>れい</rt></ruby>：http://192.168.x.x:8080/kana_practice_v4.html）を<ruby>入力<rt>にゅうりょく</rt></ruby>して「<ruby>更新<rt>こうしん</rt></ruby>」を<ruby>押<rt>お</rt></ruby>してください。
         </div>
       </div>
     </div>
@@ -1792,10 +1814,10 @@
   <div id="screenPractice" class="screen">
     <div class="canvas-area-wrapper">
       <div class="practice-top-bar">
-        <div class="practice-title" id="practiceTitle">ひらがな・清音 1 / 46</div>
+        <div class="practice-title" id="practiceTitle">ひらがな・<ruby>清音<rt>せいおん</rt></ruby> 1 / 46</div>
         <div class="audio-and-hint">
           <button class="btn-audio" onclick="speakCurrent()">🔊 きく <span class="kbd-badge">Space</span></button>
-          <button class="btn-stroke-order" id="btnStrokeOrder" onclick="playStrokeOrder()">✨ 書き順を見る</button>
+          <button class="btn-stroke-order" id="btnStrokeOrder" onclick="playStrokeOrder()">✨ <ruby>書<rt>か</rt></ruby>き<ruby>順<rt>じゅん</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</button>
           <button class="btn-reveal" id="btnRevealAnswer" onclick="toggleRevealAnswer()" style="display:none;">👀 こたえを みる <span class="kbd-badge">A</span></button>
         </div>
       </div>
@@ -1838,9 +1860,9 @@
             </div>
             <div class="pen-size-group">
               <span>おおきさ：</span>
-              <button type="button" class="pen-size-btn" id="penSize_small" onclick="setPenSize('small')">小</button>
-              <button type="button" class="pen-size-btn active" id="penSize_medium" onclick="setPenSize('medium')">中</button>
-              <button type="button" class="pen-size-btn" id="penSize_large" onclick="setPenSize('large')">大</button>
+              <button type="button" class="pen-size-btn" id="penSize_small" onclick="setPenSize('small')"><ruby>小<rt>しょう</rt></ruby></button>
+              <button type="button" class="pen-size-btn active" id="penSize_medium" onclick="setPenSize('medium')"><ruby>中<rt>ちゅう</rt></ruby></button>
+              <button type="button" class="pen-size-btn" id="penSize_large" onclick="setPenSize('large')"><ruby>大<rt>だい</rt></ruby></button>
             </div>
           </div>
           <div class="pen-swatches" id="penColorSwatches"></div>
@@ -1851,8 +1873,8 @@
 
         <div class="shortcut-guide" aria-label="キーボードショートカット一覧">
           <span><kbd>Space</kbd> おんせい</span>
-          <span><kbd>Enter</kbd> いま判定</span>
-          <span><kbd>A</kbd> こたえ表示</span>
+          <span><kbd>Enter</kbd> いま<ruby>判定<rt>はんてい</rt></ruby></span>
+          <span><kbd>A</kbd> こたえ<ruby>表示<rt>ひょうじ</rt></ruby></span>
           <span><kbd>C</kbd> チェック</span>
           <span><kbd>D</kbd> ぜんぶけす</span>
           <span><kbd>←</kbd> まえへ</span>
@@ -1879,20 +1901,20 @@
   <!-- チェック表画面 -->
   <div id="screenTable" class="screen">
     <div class="table-controls">
-      <button class="script-tab active" id="tabHira" onclick="setTableScript('hiragana')">ひらがな表</button>
-      <button class="script-tab katakana" id="tabKata" onclick="setTableScript('katakana')">カタカナ表</button>
+      <button class="script-tab active" id="tabHira" onclick="setTableScript('hiragana')">ひらがな<ruby>表<rt>ひょう</rt></ruby></button>
+      <button class="script-tab katakana" id="tabKata" onclick="setTableScript('katakana')">カタカナ<ruby>表<rt>ひょう</rt></ruby></button>
       <span style="margin-left:auto; font-weight:bold; font-size:0.95rem;" id="tableScriptProgress">0 / 104</span>
     </div>
 
     <div class="cat-tabs">
-      <button class="cat-tab active" id="catTab_seion" onclick="setTableCat('seion')">清音 (46)</button>
-      <button class="cat-tab" id="catTab_dakuon" onclick="setTableCat('dakuon')">濁音 (20)</button>
-      <button class="cat-tab" id="catTab_handakuon" onclick="setTableCat('handakuon')">半濁音 (5)</button>
-      <button class="cat-tab" id="catTab_youon" onclick="setTableCat('youon')">拗音 (33)</button>
+      <button class="cat-tab active" id="catTab_seion" onclick="setTableCat('seion')"><ruby>清音<rt>せいおん</rt></ruby> (46)</button>
+      <button class="cat-tab" id="catTab_dakuon" onclick="setTableCat('dakuon')"><ruby>濁音<rt>だくおん</rt></ruby> (20)</button>
+      <button class="cat-tab" id="catTab_handakuon" onclick="setTableCat('handakuon')"><ruby>半濁音<rt>はんだくおん</rt></ruby> (5)</button>
+      <button class="cat-tab" id="catTab_youon" onclick="setTableCat('youon')"><ruby>拗音<rt>ようおん</rt></ruby> (33)</button>
     </div>
 
     <div class="kana-table-wrapper">
-      <p style="margin:0 0 10px; font-size:0.85rem; color:#666;">※ もじをタップすると おとが なります。「✓」でチェック、「なぞる」で れんしゅう画面へ とびます。</p>
+      <p style="margin:0 0 10px; font-size:0.85rem; color:#666;">※ もじをタップすると おとが なります。「✓」でチェック、「なぞる」で れんしゅう<ruby>画面<rt>がめん</rt></ruby>へ とびます。</p>
       <div id="kanaTableContainer"></div>
     </div>
   </div>
@@ -2103,6 +2125,20 @@ function showScreen(name) {
   }
 }
 
+// ふりがな用ヘルパー
+const CAT_RUBY = {
+  seion: "<ruby>清音<rt>せいおん</rt></ruby>",
+  dakuon: "<ruby>濁音<rt>だくおん</rt></ruby>",
+  handakuon: "<ruby>半濁音<rt>はんだくおん</rt></ruby>",
+  youon: "<ruby>拗音<rt>ようおん</rt></ruby>"
+};
+
+function rubyKanaLabel(text) {
+  return String(text)
+    .replace(/行/g, "<ruby>行<rt>ぎょう</rt></ruby>")
+    .replace(/段/g, "<ruby>段<rt>だん</rt></ruby>");
+}
+
 // メニュー描画
 function renderMenu() {
   const cats = ["seion", "dakuon", "handakuon", "youon"];
@@ -2112,17 +2148,17 @@ function renderMenu() {
     cats.forEach(cat => {
       const chars = getCategoryChars(script, cat);
       const done = chars.filter(c => isChecked(c)).length;
-      const catName = KANA_DATA[script][cat].name;
+      const catNameRuby = CAT_RUBY[cat] || KANA_DATA[script][cat].name;
       const card = document.createElement("div");
       card.className = "menu-card";
       card.innerHTML = `
         <div class="menu-card-title">
-          <span>${catName}</span>
+          <span>${catNameRuby}</span>
           <span class="menu-card-count">${done} / ${chars.length}</span>
         </div>
         <div class="menu-card-actions">
           <button class="btn-start ${script === 'katakana' ? 'katakana' : ''}" onclick="startPractice('${script}', '${cat}', 0)">✏ れんしゅう</button>
-          <button class="btn-mini-table" onclick="openTableScreen('${script}', '${cat}')">表をみる</button>
+          <button class="btn-mini-table" onclick="openTableScreen('${script}', '${cat}')"><ruby>表<rt>ひょう</rt></ruby>をみる</button>
         </div>
       `;
       grid.appendChild(card);
@@ -2336,8 +2372,8 @@ function loadCurrentChar(autoSpeak = true) {
   const char = activeList[currentIndex];
   const scriptLabel = currentScript === "hiragana" ? "ひらがな" : "カタカナ";
   if (practiceMode === "practice") {
-    const catName = KANA_DATA[currentScript][currentCat].name;
-    document.getElementById("practiceTitle").textContent = `${scriptLabel}・${catName}  ${currentIndex + 1} / ${activeList.length}`;
+    const catNameRuby = CAT_RUBY[currentCat] || KANA_DATA[currentScript][currentCat].name;
+    document.getElementById("practiceTitle").innerHTML = `${scriptLabel}・${catNameRuby}  ${currentIndex + 1} / ${activeList.length}`;
     document.getElementById("btnNext").innerHTML = 'つぎの もじ <span class="kbd-badge">→</span>';
   } else {
     isAnswerRevealed = false;
@@ -2446,8 +2482,8 @@ function renderResultGrid() {
     };
     grid.appendChild(item);
   });
-  document.getElementById("resultSummaryText").textContent =
-    `${activeList.length}もん中 ${okCount}もじ チェック済み！（もじをタップすると チェックを 切り替えられます）`;
+  document.getElementById("resultSummaryText").innerHTML =
+    `${activeList.length}もん<ruby>中<rt>ちゅう</rt></ruby> ${okCount}もじ チェック<ruby>済<rt>ず</rt></ruby>み！（もじをタップすると チェックを <ruby>切<rt>き</rt></ruby>り<ruby>替<rt>か</rt></ruby>えられます）`;
 }
 
 // 音声読み上げ（Google 日本語 / Natural などの自然な音声を優先選択）
@@ -2573,6 +2609,80 @@ const dCtx = drawCanvas.getContext("2d");
 // お手本・評価用フォント（教科書体：「さ」「き」「ざ」「ぎ」「きゃ」等が離れて表示される書体）
 const KANA_GUIDE_FONT = '"Klee One", "UD Digi Kyokasho N-B", "UD デジタル 教科書体 N-B", "YuKyokasho", "游教科書体", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif';
 
+// お手本文字の大きさ設定（枠からはみ出ないよう自動調整付き）
+const GUIDE_SIZE_STORAGE_KEY = "kana_practice_guide_size_v1";
+const GUIDE_SIZES = {
+  small:  { single: 210, double: 148 },
+  medium: { single: 248, double: 170 }, // デフォルト（従来より大きく）
+  large:  { single: 274, double: 188 }
+};
+let guideSize = "medium";
+
+function loadGuideSizeSettings() {
+  try {
+    const raw = localStorage.getItem(GUIDE_SIZE_STORAGE_KEY);
+    if (raw && GUIDE_SIZES[raw]) {
+      guideSize = raw;
+    }
+  } catch (e) {}
+}
+
+function saveGuideSizeSettings() {
+  try {
+    localStorage.setItem(GUIDE_SIZE_STORAGE_KEY, guideSize);
+  } catch (e) {}
+}
+
+function setGuideSize(size) {
+  if (!GUIDE_SIZES[size]) return;
+  guideSize = size;
+  saveGuideSizeSettings();
+  updateGuideSizeUI();
+  stopStrokeOrderAnimation();
+  if (activeList.length > 0) {
+    drawGuide();
+  }
+}
+
+function updateGuideSizeUI() {
+  const sel = document.getElementById("guideSizeSelect");
+  if (sel) sel.value = guideSize;
+}
+
+function getGuideMetrics(char, w, h) {
+  const cfg = GUIDE_SIZES[guideSize] || GUIDE_SIZES.medium;
+  let fontSize = char.length >= 2 ? cfg.double : cfg.single;
+  const padding = 16;
+  const maxW = w - padding * 2;
+  const maxH = h - padding * 2;
+
+  gCtx.save();
+  gCtx.font = `600 ${fontSize}px ${KANA_GUIDE_FONT}`;
+  const m = gCtx.measureText(char);
+  const measuredW = m.width || fontSize * char.length;
+  const hasBox = (typeof m.actualBoundingBoxAscent === "number" && typeof m.actualBoundingBoxDescent === "number" && (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) > 0);
+  const measuredH = hasBox ? (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) : fontSize * 0.92;
+
+  // 枠からはみ出ないよう比率で自動クランプ
+  const ratioW = measuredW > maxW ? (maxW / measuredW) : 1;
+  const ratioH = measuredH > maxH ? (maxH / measuredH) : 1;
+  const clampRatio = Math.min(ratioW, ratioH, 1);
+  if (clampRatio < 1) {
+    fontSize = Math.floor(fontSize * clampRatio);
+    gCtx.font = `600 ${fontSize}px ${KANA_GUIDE_FONT}`;
+  }
+
+  // 縦方向の中央合わせ（枠の上下からはみ出ない位置に配置）
+  const m2 = gCtx.measureText(char);
+  let cy = h / 2 + 6;
+  if (typeof m2.actualBoundingBoxAscent === "number" && typeof m2.actualBoundingBoxDescent === "number" && (m2.actualBoundingBoxAscent + m2.actualBoundingBoxDescent) > 0) {
+    cy = h / 2 + (m2.actualBoundingBoxAscent - m2.actualBoundingBoxDescent) / 2;
+  }
+  gCtx.restore();
+
+  return { fontSize, cx: w / 2, cy };
+}
+
 function drawGuide() {
   const w = guideCanvas.width;
   const h = guideCanvas.height;
@@ -2595,13 +2705,13 @@ function drawGuide() {
   if (!shouldDrawChar) return;
 
   const char = activeList[currentIndex];
+  const { fontSize, cx, cy } = getGuideMetrics(char, w, h);
   gCtx.save();
   gCtx.fillStyle = practiceMode === "test" ? "rgba(230, 126, 34, 0.35)" : "#e5e5e5";
-  const fontSize = char.length >= 2 ? 155 : 210;
   gCtx.font = `600 ${fontSize}px ${KANA_GUIDE_FONT}`;
   gCtx.textAlign = "center";
   gCtx.textBaseline = "middle";
-  gCtx.fillText(char, w / 2, h / 2 + 10);
+  gCtx.fillText(char, cx, cy);
   gCtx.restore();
 }
 
@@ -2649,7 +2759,9 @@ function toggleAutoStrokeOrder() {
 function updateAutoStrokeUI() {
   const btn = document.getElementById("btnAutoStrokeToggle");
   if (btn) {
-    btn.textContent = autoStrokeOrder ? "✨ じどう書き順：ON" : "✨ じどう書き順：OFF";
+    btn.innerHTML = autoStrokeOrder
+      ? "✨ じどう<ruby>書<rt>か</rt></ruby>き<ruby>順<rt>じゅん</rt></ruby>：ON"
+      : "✨ じどう<ruby>書<rt>か</rt></ruby>き<ruby>順<rt>じゅん</rt></ruby>：OFF";
     btn.classList.toggle("on", autoStrokeOrder);
   }
 }
@@ -2688,7 +2800,7 @@ function stopStrokeOrderAnimation() {
   const btn = document.getElementById("btnStrokeOrder");
   if (btn) {
     btn.classList.remove("playing");
-    btn.textContent = "✨ 書き順を見る";
+    btn.innerHTML = "✨ <ruby>書<rt>か</rt></ruby>き<ruby>順<rt>じゅん</rt></ruby>を<ruby>見<rt>み</rt></ruby>る";
   }
 }
 
@@ -2718,18 +2830,24 @@ async function playStrokeOrder() {
 
   if (btn) {
     btn.classList.add("playing");
-    btn.textContent = "✨ 再生中…";
+    btn.innerHTML = "✨ <ruby>再生中<rt>さいせいちゅう</rt></ruby>…";
   }
 
   try {
     const chars = [...char];
     const strokeItems = [];
+    const w = guideCanvas.width;
+    const h = guideCanvas.height;
+    const metrics = getGuideMetrics(char, w, h);
 
     if (chars.length === 1) {
       const paths = await fetchKanjiVgPaths(chars[0]);
       if (myToken !== strokeAnimToken) return;
+      const s = (metrics.fontSize * 0.96) / 109;
+      const tx = (w - 109 * s) / 2;
+      const ty = (h - 109 * s) / 2 + 2;
       paths.forEach(d => {
-        strokeItems.push({ d, transform: "translate(44, 50) scale(1.945)" });
+        strokeItems.push({ d, transform: `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${s.toFixed(3)})` });
       });
     } else {
       // 拗音（2文字）
@@ -2738,11 +2856,17 @@ async function playStrokeOrder() {
         fetchKanjiVgPaths(chars[1])
       ]);
       if (myToken !== strokeAnimToken) return;
+      const s1 = (metrics.fontSize * 0.94) / 109;
+      const s2 = (metrics.fontSize * 0.80) / 109;
+      const totalW = 109 * s1 + 109 * s2 - 6;
+      const startX = (w - totalW) / 2;
+      const ty1 = (h - 109 * s1) / 2 + 2;
+      const ty2 = ty1 + (109 * s1 - 109 * s2) * 0.72;
       p1.forEach(d => {
-        strokeItems.push({ d, transform: "translate(18, 82) scale(1.394)" });
+        strokeItems.push({ d, transform: `translate(${startX.toFixed(1)}, ${ty1.toFixed(1)}) scale(${s1.toFixed(3)})` });
       });
       p2.forEach(d => {
-        strokeItems.push({ d, transform: "translate(174, 102) scale(1.211)" });
+        strokeItems.push({ d, transform: `translate(${(startX + 109 * s1 - 6).toFixed(1)}, ${ty2.toFixed(1)}) scale(${s2.toFixed(3)})` });
       });
     }
 
@@ -2884,10 +3008,10 @@ async function playStrokeOrder() {
     if (myToken === strokeAnimToken) {
       stopStrokeOrderAnimation();
       if (btn) {
-        btn.textContent = "オフラインでは表示不可";
+        btn.innerHTML = "オフラインでは<ruby>表示不可<rt>ひょうじふか</rt></ruby>";
         setTimeout(() => {
           if (btn && !btn.classList.contains("playing")) {
-            btn.textContent = "✨ 書き順を見る";
+            btn.innerHTML = "✨ <ruby>書<rt>か</rt></ruby>き<ruby>順<rt>じゅん</rt></ruby>を<ruby>見<rt>み</rt></ruby>る";
           }
         }, 2000);
       }
@@ -3174,9 +3298,10 @@ function evaluateDrawing() {
 
   const lvl = EVAL_LEVELS[evalLevel] || EVAL_LEVELS.normal;
   const extraEmojiTol = (penMode === "emoji") ? 10 : 0;
-  const fontSize = (char.length >= 2 ? 155 : 210) * scale;
-  const cx = (w / 2) * scale;
-  const cy = (h / 2 + 10) * scale;
+  const metrics = getGuideMetrics(char, w, h);
+  const fontSize = metrics.fontSize * scale;
+  const cx = metrics.cx * scale;
+  const cy = metrics.cy * scale;
 
   // 1. 見本コアマスク
   const refCanvas = document.createElement("canvas");
@@ -3329,17 +3454,17 @@ function showEvalResult(grade, scorePct, coverage, precision, userCount) {
       : `スコア：${scorePct}てん（レベル：${EVAL_LEVELS[evalLevel].label}）`;
 
     if (userCount < 12) {
-      hintEl.textContent = "まずは もじを なぞって 書いてみよう！";
+      hintEl.innerHTML = "まずは もじを なぞって <ruby>書<rt>か</rt></ruby>いてみよう！";
     } else if (coverage < precision) {
       hintEl.textContent = "もじの ぜんたいを さいごまで なぞってみよう！";
     } else {
-      hintEl.textContent = "おてほんの せんに そって ゆっくり 書いてみよう！";
+      hintEl.innerHTML = "おてほんの せんに そって ゆっくり <ruby>書<rt>か</rt></ruby>いてみよう！";
     }
 
     actionsEl.innerHTML = `
-      <button type="button" class="eval-action-btn retry" onclick="retryFromEval()">🔄 もう一度</button>
+      <button type="button" class="eval-action-btn retry" onclick="retryFromEval()">🔄 もう<ruby>一度<rt>いちど</rt></ruby></button>
       <button type="button" class="eval-action-btn secondary" onclick="fixFromEval()">✏️ なおす</button>
-      ${canGoNext ? `<button type="button" class="eval-action-btn skip" onclick="skipFromEval()">⏭️ スキップして次へ</button>` : ""}
+      ${canGoNext ? `<button type="button" class="eval-action-btn skip" onclick="skipFromEval()">⏭️ スキップして<ruby>次<rt>つぎ</rt></ruby>へ</button>` : ""}
     `;
     speakPraise("もう一回チャレンジしよう", "retry");
   }
@@ -3738,14 +3863,14 @@ function renderTable() {
   const catChars = getCategoryChars(tableScript, tableCat);
   const container = document.getElementById("kanaTableContainer");
 
-  let html = `<table class="kana-grid-table"><thead><tr><th>行</th>`;
+  let html = `<table class="kana-grid-table"><thead><tr><th><ruby>行<rt>ぎょう</rt></ruby></th>`;
   data.cols.forEach(col => {
-    html += `<th>${col}</th>`;
+    html += `<th>${rubyKanaLabel(col)}</th>`;
   });
   html += `</tr></thead><tbody>`;
 
   data.rows.forEach(r => {
-    html += `<tr><th>${r.row}</th>`;
+    html += `<tr><th>${rubyKanaLabel(r.row)}</th>`;
     r.chars.forEach(ch => {
       if (!ch) {
         html += `<td style="background:#f9f9f9;"></td>`;
@@ -3833,9 +3958,11 @@ document.addEventListener("keydown", (e) => {
 loadChecked();
 loadPenSettings();
 loadEvalSettings();
+loadGuideSizeSettings();
 loadAutoStrokeSettings();
 renderPenToolbar();
 updateEvalUI();
+updateGuideSizeUI();
 updateAutoStrokeUI();
 initQrCode();
 renderMenu();
