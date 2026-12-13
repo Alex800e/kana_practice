@@ -2657,6 +2657,8 @@ function getGuideMetrics(char, w, h) {
   const maxH = h - padding * 2;
 
   gCtx.save();
+  gCtx.textAlign = "center";
+  gCtx.textBaseline = "middle";
   gCtx.font = `600 ${fontSize}px ${KANA_GUIDE_FONT}`;
   const m = gCtx.measureText(char);
   const measuredW = m.width || fontSize * char.length;
@@ -2672,9 +2674,9 @@ function getGuideMetrics(char, w, h) {
     gCtx.font = `600 ${fontSize}px ${KANA_GUIDE_FONT}`;
   }
 
-  // 縦方向の中央合わせ（枠の上下からはみ出ない位置に配置）
+  // textBaseline = "middle" 基準で上下の視覚的中心を枠の中央に合わせる
   const m2 = gCtx.measureText(char);
-  let cy = h / 2 + 6;
+  let cy = h / 2;
   if (typeof m2.actualBoundingBoxAscent === "number" && typeof m2.actualBoundingBoxDescent === "number" && (m2.actualBoundingBoxAscent + m2.actualBoundingBoxDescent) > 0) {
     cy = h / 2 + (m2.actualBoundingBoxAscent - m2.actualBoundingBoxDescent) / 2;
   }
